@@ -24,7 +24,7 @@ public class LimeLight extends SubsystemBase {
   private static final double offset_forward_level1 = 0.40;
   private static final double offset_side = -0.165;
   private static final double offset_forward = 0.38;
-  private static final double offset_forward_level5 = 0.52;
+  private static final double offset_forward_level5 = 0.53;
 
   // private final AprilTagFieldLayout APRILTAGFIELDLAYOUT =
   public static final AprilTagFieldLayout TAG_LAYOUT =
@@ -270,7 +270,7 @@ public class LimeLight extends SubsystemBase {
     LimelightHelpers.setCameraPose_RobotSpace(
         "",
         -0.30, // Forward offset (meters)
-        0.015, // Side offset (meters)
+        0.01, // Side offset (meters)
         0.254, // Height offset (meters)
         0.0, // Roll (degrees)
         0.0, // Pitch (degrees)

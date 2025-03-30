@@ -20,6 +20,7 @@ import com.pathplanner.lib.path.Waypoint;
 import edu.wpi.first.math.VecBuilder;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
@@ -533,7 +534,15 @@ public class RobotContainer {
     Command autoCommand = null;
 
     if (path == 1) {
+      //setup inital pose 
       drive.setPose(getInitialPose(autoName));
+      //update rotation value if Magatag 1 is working
+      if (LimelightHelpers.getTV("limelight")) {
+        LimelightHelpers.PoseEstimate mt1 = LimelightHelpers.getBotPoseEstimate_wpiBlue("limelight");
+        this.drive.addVisionMeasurement(
+            mt1.pose, mt1.timestampSeconds, VecBuilder.fill(Double.MAX_VALUE, Double.MAX_VALUE, 0.7));
+
+      }         
       autoCommand =
           AutoBuilder.followPath(AUTO_PATH.get(autoName + 1)) // path1: go to reef 1
               .alongWith((Commands.waitSeconds(0.25)).andThen(new SetWristAndElevator(this, 4)));
