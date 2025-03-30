@@ -20,11 +20,11 @@ import org.littletonrobotics.junction.Logger;
 public class LimeLight extends SubsystemBase {
 
   public static final String limelightName = "limelight"; // Default name
-  private static final double offset_side = -0.165;
   private static final double offset_side1 = -0.50;
-  private static final double offset_forward = 0.36;
-  private static final double offset_forward_level1 = 0.38;
-  private static final double offset_forward_level5 = 0.55;
+  private static final double offset_forward_level1 = 0.40;
+  private static final double offset_side = -0.165;
+  private static final double offset_forward = 0.38;
+  private static final double offset_forward_level5 = 0.52;
 
   // private final AprilTagFieldLayout APRILTAGFIELDLAYOUT =
   public static final AprilTagFieldLayout TAG_LAYOUT =

@@ -17,7 +17,6 @@ import com.pathplanner.lib.path.PathPlannerPath;
 import com.pathplanner.lib.path.PointTowardsZone;
 import com.pathplanner.lib.path.RotationTarget;
 import com.pathplanner.lib.path.Waypoint;
-
 import edu.wpi.first.math.VecBuilder;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
@@ -458,7 +457,7 @@ public class RobotContainer {
     if (LimelightHelpers.getTV("limelight")) {
       LimelightHelpers.PoseEstimate mt1 = LimelightHelpers.getBotPoseEstimate_wpiBlue("limelight");
       drive.addVisionMeasurement(
-          mt1.pose, mt1.timestampSeconds, VecBuilder.fill(Double.MAX_VALUE, Double.MAX_VALUE, 0.7));   
+          mt1.pose, mt1.timestampSeconds, VecBuilder.fill(Double.MAX_VALUE, Double.MAX_VALUE, 0.7));
       drive.estimatePose();
     }
 
@@ -582,7 +581,10 @@ public class RobotContainer {
   private Command sourceToReef(String path) {
 
     return (new IntakeCommand(this, true)
-            .andThen(Commands.waitSeconds(0.25).andThen(new SetWristAndElevator(this, 4))))
+            .andThen(
+                Commands.waitSeconds(0.25)
+                    .andThen(new SetWristAndElevator(this, 4))
+                    .andThen(Commands.waitSeconds(0.1))))
         .alongWith(Commands.waitSeconds(0.35).andThen(AutoBuilder.followPath(AUTO_PATH.get(path))));
   }
 

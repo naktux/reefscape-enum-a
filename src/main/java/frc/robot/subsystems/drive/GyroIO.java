@@ -7,10 +7,9 @@
 
 package frc.robot.subsystems.drive;
 
+import com.ctre.phoenix6.hardware.Pigeon2;
 import edu.wpi.first.math.geometry.Rotation2d;
 import org.littletonrobotics.junction.AutoLog;
-
-import com.ctre.phoenix6.hardware.Pigeon2;
 
 public interface GyroIO {
   @AutoLog
@@ -23,5 +22,8 @@ public interface GyroIO {
   }
 
   public default void updateInputs(GyroIOInputs inputs) {}
-  public default Pigeon2 getGyro() {return null;}
+
+  public default Pigeon2 getGyro() {
+    return null;
+  }
 }
