@@ -55,4 +55,6 @@ public class GyroIOPigeon2 implements GyroIO {
     yawTimestampQueue.clear();
     yawPositionQueue.clear();
   }
+  @Override
+  public Pigeon2 getGyro() {return this.pigeon;}
 }

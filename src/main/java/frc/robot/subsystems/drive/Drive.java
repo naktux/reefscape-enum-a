@@ -160,16 +160,17 @@ public class Drive extends SubsystemBase {
 
   @Override
   public void periodic() {
-    if (DriverStation.isDisabled() && LimelightHelpers.getTV("limelight")) {
-      estimatePose(this, 1);
+    if (DriverStation.isDisabled() && DriverStation.isAutonomous() && LimelightHelpers.getTV("limelight")) {
+      LimelightHelpers.PoseEstimate mt1 = LimelightHelpers.getBotPoseEstimate_wpiBlue("limelight");
+      this.addVisionMeasurement(
+          mt1.pose, mt1.timestampSeconds, VecBuilder.fill(Double.MAX_VALUE, Double.MAX_VALUE, 0.7));      
+      
+
     } else if (LimelightHelpers.getTV("limelight")) {
       // use magtagII for auton & auto alignment
-      estimatePose(this, 2);
+      estimatePose();
     }
-    if (DriverStation.isAutonomous() && LimelightHelpers.getTV("limelight")) {
-      // use magtag I for initial pose
-      estimatePose(this, 0);
-    }
+
 
     odometryLock.lock(); // Prevents odometry updates while reading data
     gyroIO.updateInputs(gyroInputs);
@@ -413,44 +414,26 @@ public class Drive extends SubsystemBase {
   //       return Commands.none();
   //   }
   // }
-  public void estimatePose(Drive drive, int selection) {
+  public void estimatePose() {
 
-    if (selection == 0) {
-      // use magtag I
-      LimelightHelpers.PoseEstimate mt1 = LimelightHelpers.getBotPoseEstimate_wpiBlue("limelight");
-      this.addVisionMeasurement(
-          mt1.pose, mt1.timestampSeconds, VecBuilder.fill(Double.MAX_VALUE, Double.MAX_VALUE, 0.7));
-
-    } else if (selection == 1) {
-      LimelightHelpers.PoseEstimate mt1 = LimelightHelpers.getBotPoseEstimate_wpiBlue("limelight");
-      this.addVisionMeasurement(
-          mt1.pose, mt1.timestampSeconds, VecBuilder.fill(0.5, 0.5, Double.MAX_VALUE));
-    } else {
-      ChassisSpeeds speeds = drive.getChassisSpeeds();
-      Rotation2d robotYaw = drive.getRotation();
-      if (DriverStation.isEnabled()) {
-        if (LimelightHelpers.getTA(LimeLight.limelightName) >= 0.7
-            && Math.abs(speeds.vxMetersPerSecond) < 0.1
-            && Math.abs(speeds.vyMetersPerSecond) < 0.1
-            && Math.abs(speeds.omegaRadiansPerSecond) < 0.1) {
-          LimelightHelpers.SetIMUMode(LimeLight.limelightName, 1);
-          robotYaw =
-              LimelightHelpers.getBotPoseEstimate_wpiBlue(LimeLight.limelightName)
-                  .pose
-                  .getRotation();
-          // logMode("FUSED");
-        } else {
-          LimelightHelpers.SetIMUMode(LimeLight.limelightName, 2);
-          // logMode("INTERNAL");
-        }
-      }
-
-      LimelightHelpers.SetRobotOrientation(
-          LimeLight.limelightName, robotYaw.getDegrees(), 0, 0, 0, 0, 0);
-      LimelightHelpers.PoseEstimate mt2 =
-          LimelightHelpers.getBotPoseEstimate_wpiBlue_MegaTag2("limelight");
-      this.addVisionMeasurement(
-          mt2.pose, mt2.timestampSeconds, VecBuilder.fill(0.7, 0.7, Double.MAX_VALUE));
+    boolean doRejectUpdate =false;
+    LimelightHelpers.SetRobotOrientation("limelight", poseEstimator.getEstimatedPosition().getRotation().getDegrees(), 0, 0, 0, 0, 0);
+    LimelightHelpers.PoseEstimate mt2 = LimelightHelpers.getBotPoseEstimate_wpiBlue_MegaTag2("limelight");
+    // if our angular velocity is greater than 360 degrees per second, ignore vision updates
+    if(Math.abs(gyroIO.getGyro().getAngularVelocityZWorld().getValueAsDouble()) > 360)
+    {
+      doRejectUpdate = true;
     }
+    if(mt2.tagCount == 0)
+    {
+      doRejectUpdate = true;
+    }
+    if(!doRejectUpdate)
+    {
+      poseEstimator.setVisionMeasurementStdDevs(VecBuilder.fill(.7,.7,Double.MAX_VALUE));
+      poseEstimator.addVisionMeasurement(
+          mt2.pose,
+          mt2.timestampSeconds);
+    }    
   }
 }
