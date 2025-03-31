@@ -436,18 +436,18 @@ public class RobotContainer {
     return path;
   }
 
-  // auto Alignment for driver
+  // auto reef Alignment for driver
   public PathPlannerPath GoReefTarget(boolean isLeft, int level, int route) {
 
     if ((level == 4 || level == 1) && !intake.isCoralLoaded()) {
       return null;
     }
-    if (LimelightHelpers.getTV("limelight")) {
-      LimelightHelpers.PoseEstimate mt1 = LimelightHelpers.getBotPoseEstimate_wpiBlue("limelight");
-      drive.addVisionMeasurement(
-          mt1.pose, mt1.timestampSeconds, VecBuilder.fill(Double.MAX_VALUE, Double.MAX_VALUE, 0.7));
-      drive.estimatePose();
-    }
+    // if (LimelightHelpers.getTV("limelight")) {
+    //   LimelightHelpers.PoseEstimate mt1 = LimelightHelpers.getBotPoseEstimate_wpiBlue("limelight");
+    //   drive.addVisionMeasurement(
+    //       mt1.pose, mt1.timestampSeconds, VecBuilder.fill(Double.MAX_VALUE, Double.MAX_VALUE, 0.7));
+    //   drive.estimatePose();
+    // }
 
     Pose2d targetPose2d = vision.getTargetPose2D(isLeft, level, intake.isCoralLoaded());
     if (targetPose2d == null) {
