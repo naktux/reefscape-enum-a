@@ -159,8 +159,15 @@ public class Drive extends SubsystemBase {
 
   @Override
   public void periodic() {
+    if (DriverStation.isDisabled()
+        && DriverStation.isAutonomous()
+        && LimelightHelpers.getTV("limelight")) {
+      LimelightHelpers.PoseEstimate mt1 = LimelightHelpers.getBotPoseEstimate_wpiBlue("limelight");
+      this.addVisionMeasurement(
+          mt1.pose, mt1.timestampSeconds, VecBuilder.fill(Double.MAX_VALUE, Double.MAX_VALUE, 0.7));
+    }
     if (LimelightHelpers.getTV("limelight")) {
-      // use magtagII always
+      // use magtagII for auton & auto alignment
       estimatePose();
     }
 

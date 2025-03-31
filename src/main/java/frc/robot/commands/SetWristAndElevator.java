@@ -70,6 +70,7 @@ public class SetWristAndElevator extends Command {
           break;
       }
     }
+    robot.desiredState = robot.targetState;
   }
 
   // Called every time the scheduler runs while the command is scheduled.
@@ -175,9 +176,10 @@ public class SetWristAndElevator extends Command {
 
   private boolean isValidTargetState() {
     boolean valid = false;
-    if (robot.currentState == robot.targetState) {
-      // the same level, do nothing
-      valid = false;
+    if (robot.currentState == robot.targetState && robot.currentState != robot.desiredState) {
+      // the same level, if previous not complete, redo
+      robot.currentState = robot.desiredState;
+      valid = true;
     } else if (robot.currentState == SuperStructureState.STATE_SOURCE
         && robot.intake.isCoralLoaded()
         && robot.targetState.name.startsWith("Coral")) {

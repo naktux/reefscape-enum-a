@@ -14,7 +14,7 @@ public class SuperStructureState {
 
   public static final double L1_HEIGHT = 0;
   public static final double L2_HEIGHT = 15.5;
-  public static final double L3_HEIGHT = 35;
+  public static final double L3_HEIGHT = 34;
   public static final double L4_HEIGHT = 70;
 
   public static final double L1_ANGLE = 48.5;

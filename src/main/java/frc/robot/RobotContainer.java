@@ -20,7 +20,6 @@ import com.pathplanner.lib.path.Waypoint;
 import edu.wpi.first.math.VecBuilder;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
@@ -63,6 +62,7 @@ public class RobotContainer {
 
   public SuperStructureState currentState = SuperStructureState.STATE_SOURCE;
   public SuperStructureState targetState = SuperStructureState.STATE_SOURCE;
+  public SuperStructureState desiredState = SuperStructureState.STATE_SOURCE;
 
   // Controller
   public final CommandXboxController controller = new CommandXboxController(0);
@@ -396,28 +396,15 @@ public class RobotContainer {
         new Pose2d(fromPose2d.getTranslation(), getForwardRotation(fromPose2d, targetPose2d));
     endWayPoint =
         new Pose2d(targetPose2d.getTranslation(), getForwardRotation(fromPose2d, targetPose2d));
-    // } else {
-    //   startWayPoint =
-    //       new Pose2d(
-    //           fromPose2d.getTranslation(), // smoother curve to the source
-    //           Rotation2d.fromDegrees(
-    //               (getForwardRotation(fromPose2d, targetPose2d).getDegrees()
-    //                       + targetPose2d.getRotation().getDegrees())
-    //                   / 2));
-    //   endWayPoint = targetPose2d;
-    // }
+
     List<Waypoint> waypoints = PathPlannerPath.waypointsFromPoses(startWayPoint, endWayPoint);
 
     PathConstraints constraints =
         new PathConstraints(
-            route == 1 || route == 3 || route == 5 ? 2 : 4.5,
-            route == 1 || route == 3 || route == 5 ? 2.2 : 4,
+            route == 1 || route == 3 || route == 5 ? 3 : 6, // velocity
+            route == 1 || route == 3 || route == 5 ? 3 : 6, // accelaration
             2 * Math.PI,
             4 * Math.PI); // The constraints for this
-    // path.
-    // PathConstraints constraints = PathConstraints.unlimitedConstraints(12.0); //
-    // You can also use unlimited constraints, only limited by motor torque and
-    // nominal battery voltage
 
     List<EventMarker> ListEM = Arrays.asList();
     List<RotationTarget> ListRT = Arrays.asList();
@@ -534,15 +521,10 @@ public class RobotContainer {
     Command autoCommand = null;
 
     if (path == 1) {
-      //setup inital pose 
-      drive.setPose(getInitialPose(autoName));
-      //update rotation value if Magatag 1 is working
-      if (LimelightHelpers.getTV("limelight")) {
-        LimelightHelpers.PoseEstimate mt1 = LimelightHelpers.getBotPoseEstimate_wpiBlue("limelight");
-        this.drive.addVisionMeasurement(
-            mt1.pose, mt1.timestampSeconds, VecBuilder.fill(Double.MAX_VALUE, Double.MAX_VALUE, 0.7));
-
-      }         
+      if (!LimelightHelpers.getTV("limelight")) {
+        // if limelight not working, use preplanned inital pose, otherwise use use limelight pose
+        drive.setPose(getInitialPose(autoName));
+      }
       autoCommand =
           AutoBuilder.followPath(AUTO_PATH.get(autoName + 1)) // path1: go to reef 1
               .alongWith((Commands.waitSeconds(0.25)).andThen(new SetWristAndElevator(this, 4)));
@@ -591,10 +573,10 @@ public class RobotContainer {
 
     return (new IntakeCommand(this, true)
             .andThen(
-                Commands.waitSeconds(0.25)
+                Commands.waitSeconds(0.1)
                     .andThen(new SetWristAndElevator(this, 4))
                     .andThen(Commands.waitSeconds(0.1))))
-        .alongWith(Commands.waitSeconds(0.35).andThen(AutoBuilder.followPath(AUTO_PATH.get(path))));
+        .alongWith(Commands.waitSeconds(0.5).andThen(AutoBuilder.followPath(AUTO_PATH.get(path))));
   }
 
   private Pose2d getInitialPose(String autoName) {
