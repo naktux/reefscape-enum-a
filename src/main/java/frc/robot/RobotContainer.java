@@ -415,7 +415,7 @@ public class RobotContainer {
         accelaration = 6;
         break;
       case 7: // barge
-        velocity = 1.5;
+        velocity = 1.2;
         accelaration = 1.5;
         break;
     }
@@ -459,7 +459,7 @@ public class RobotContainer {
 
     if ((level == 4 || level == 1) && !intake.isCoralLoaded()) {
       if (level == 4 && isLeft) {
-        return null; //return GoBargeTarget();
+        return null; // return GoBargeTarget();
       } else {
         return null;
       }
@@ -479,7 +479,7 @@ public class RobotContainer {
   public PathPlannerPath GoBargeTarget() {
 
     double goalX = DriverStation.getAlliance().get() == Alliance.Blue ? 7.5 : 10;
-    if (intake.isCoralLoaded() && Math.abs(drive.getPose().getX()-goalX)>2.5) {
+    if (intake.isCoralLoaded() && Math.abs(drive.getPose().getX() - goalX) > 2.5) {
       return null;
     }
 
@@ -489,7 +489,7 @@ public class RobotContainer {
             drive.getPose().getY(),
             Rotation2d.fromDegrees(DriverStation.getAlliance().get() == Alliance.Blue ? 0 : 180));
 
-    return createPath(drive.getPose(), targetPose2d, 1);
+    return createPath(drive.getPose(), targetPose2d, 7);
   }
 
   public final HashMap<String, PathPlannerPath> AUTO_PATH = new HashMap<String, PathPlannerPath>();

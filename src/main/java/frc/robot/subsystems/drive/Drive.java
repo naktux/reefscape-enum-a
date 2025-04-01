@@ -409,12 +409,12 @@ public class Drive extends SubsystemBase {
   // }
   public void estimatePose() {
 
-    //update rotation
+    // update rotation
     LimelightHelpers.PoseEstimate mt1 = LimelightHelpers.getBotPoseEstimate_wpiBlue("limelight");
     this.addVisionMeasurement(
         mt1.pose, mt1.timestampSeconds, VecBuilder.fill(Double.MAX_VALUE, Double.MAX_VALUE, 0.7));
 
-    //update position
+    // update position
     boolean doRejectUpdate = false;
     LimelightHelpers.SetRobotOrientation(
         "limelight",
