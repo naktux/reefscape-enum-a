@@ -459,7 +459,7 @@ public class RobotContainer {
 
     if ((level == 4 || level == 1) && !intake.isCoralLoaded()) {
       if (level == 4 && isLeft) {
-        return GoBargeTarget();
+        return null; //return GoBargeTarget();
       } else {
         return null;
       }
@@ -478,7 +478,8 @@ public class RobotContainer {
   // auto barge Alignment for driver
   public PathPlannerPath GoBargeTarget() {
 
-    if (intake.isCoralLoaded()) {
+    double goalX = DriverStation.getAlliance().get() == Alliance.Blue ? 7.5 : 10;
+    if (intake.isCoralLoaded() && Math.abs(drive.getPose().getX()-goalX)>2.5) {
       return null;
     }
 
