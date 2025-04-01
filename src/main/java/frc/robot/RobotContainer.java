@@ -404,17 +404,19 @@ public class RobotContainer {
     switch (route) {
       case 1:
       case 3:
-      case 5: // to reef
+      case 5:
+      case 7: // to reef
         velocity = 3;
         accelaration = 3;
         break;
       case 2:
       case 4:
-      case 6: // to source
+      case 6:
+      case 8: // to source
         velocity = 6;
         accelaration = 6;
         break;
-      case 7: // barge
+      case 9: // barge
         velocity = 1.2;
         accelaration = 1.5;
         break;
