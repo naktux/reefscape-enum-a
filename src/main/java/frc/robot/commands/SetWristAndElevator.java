@@ -171,7 +171,8 @@ public class SetWristAndElevator extends Command {
       isFinished = true;
     }
     SmartDashboard.putString("state", robot.currentState.name);
-    SmartDashboard.putString("desired state", robot.targetState.name);
+    SmartDashboard.putString("target state", robot.targetState.name);
+    SmartDashboard.putString("disired state", robot.desiredState.name);
   }
 
   private boolean isValidTargetState() {

@@ -461,7 +461,7 @@ public class RobotContainer {
 
     if ((level == 4 || level == 1) && !intake.isCoralLoaded()) {
       if (level == 4 && isLeft) {
-        return null; // return GoBargeTarget();
+        return null;//GoBargeTarget();
       } else {
         return null;
       }
@@ -480,14 +480,14 @@ public class RobotContainer {
   // auto barge Alignment for driver
   public PathPlannerPath GoBargeTarget() {
 
-    double goalX = DriverStation.getAlliance().get() == Alliance.Blue ? 7.5 : 10;
+    double goalX = DriverStation.getAlliance().get() == Alliance.Blue ? 8.3 : 9.2;
     if (intake.isCoralLoaded() && Math.abs(drive.getPose().getX() - goalX) > 2.5) {
       return null;
     }
 
     Pose2d targetPose2d =
         new Pose2d(
-            DriverStation.getAlliance().get() == Alliance.Blue ? 7.5 : 10,
+            goalX,
             drive.getPose().getY(),
             Rotation2d.fromDegrees(DriverStation.getAlliance().get() == Alliance.Blue ? 0 : 180));
 
@@ -562,7 +562,7 @@ public class RobotContainer {
       }
       autoCommand =
           AutoBuilder.followPath(AUTO_PATH.get(autoName + 1)) // path1: go to reef 1
-              .alongWith((Commands.waitSeconds(0.25)).andThen(new SetWristAndElevator(this, 4)));
+              .alongWith((Commands.waitSeconds(0.2)).andThen(new SetWristAndElevator(this, 4)));
 
     } else if (path == 2) { // path2 shoot, go to source
 
@@ -611,7 +611,7 @@ public class RobotContainer {
                 Commands.waitSeconds(0.1)
                     .andThen(new SetWristAndElevator(this, 4))
                     .andThen(Commands.waitSeconds(0.1))))
-        .alongWith(Commands.waitSeconds(0.5).andThen(AutoBuilder.followPath(AUTO_PATH.get(path))));
+        .alongWith(Commands.waitSeconds(0.4).andThen(AutoBuilder.followPath(AUTO_PATH.get(path))));
   }
 
   private Pose2d getInitialPose(String autoName) {
