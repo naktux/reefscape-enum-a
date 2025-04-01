@@ -17,9 +17,10 @@ import com.pathplanner.lib.path.PathPlannerPath;
 import com.pathplanner.lib.path.PointTowardsZone;
 import com.pathplanner.lib.path.RotationTarget;
 import com.pathplanner.lib.path.Waypoint;
-import edu.wpi.first.math.VecBuilder;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.wpilibj.DriverStation;
+import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
@@ -398,13 +399,30 @@ public class RobotContainer {
         new Pose2d(targetPose2d.getTranslation(), getForwardRotation(fromPose2d, targetPose2d));
 
     List<Waypoint> waypoints = PathPlannerPath.waypointsFromPoses(startWayPoint, endWayPoint);
+    double velocity = 0;
+    double accelaration = 0;
+    switch (route) {
+      case 1:
+      case 3:
+      case 5: // to reef
+        velocity = 3;
+        accelaration = 3;
+        break;
+      case 2:
+      case 4:
+      case 6: // to source
+        velocity = 6;
+        accelaration = 6;
+        break;
+      case 7: // barge
+        velocity = 1.5;
+        accelaration = 1.5;
+        break;
+    }
 
     PathConstraints constraints =
         new PathConstraints(
-            route == 1 || route == 3 || route == 5 ? 3 : 6, // velocity
-            route == 1 || route == 3 || route == 5 ? 3 : 6, // accelaration
-            2 * Math.PI,
-            4 * Math.PI); // The constraints for this
+            velocity, accelaration, 2 * Math.PI, 4 * Math.PI); // The constraints for this
 
     List<EventMarker> ListEM = Arrays.asList();
     List<RotationTarget> ListRT = Arrays.asList();
@@ -440,14 +458,12 @@ public class RobotContainer {
   public PathPlannerPath GoReefTarget(boolean isLeft, int level, int route) {
 
     if ((level == 4 || level == 1) && !intake.isCoralLoaded()) {
-      return null;
+      if (level == 4 && isLeft) {
+        return GoBargeTarget();
+      } else {
+        return null;
+      }
     }
-    // if (LimelightHelpers.getTV("limelight")) {
-    //   LimelightHelpers.PoseEstimate mt1 = LimelightHelpers.getBotPoseEstimate_wpiBlue("limelight");
-    //   drive.addVisionMeasurement(
-    //       mt1.pose, mt1.timestampSeconds, VecBuilder.fill(Double.MAX_VALUE, Double.MAX_VALUE, 0.7));
-    //   drive.estimatePose();
-    // }
 
     Pose2d targetPose2d = vision.getTargetPose2D(isLeft, level, intake.isCoralLoaded());
     if (targetPose2d == null) {
@@ -457,6 +473,22 @@ public class RobotContainer {
     Pose2d fromPose2d =
         new Pose2d(drive.getPose().getX(), drive.getPose().getY(), drive.getPose().getRotation());
     return createPath(fromPose2d, targetPose2d, route);
+  }
+
+  // auto barge Alignment for driver
+  public PathPlannerPath GoBargeTarget() {
+
+    if (intake.isCoralLoaded()) {
+      return null;
+    }
+
+    Pose2d targetPose2d =
+        new Pose2d(
+            DriverStation.getAlliance().get() == Alliance.Blue ? 7.5 : 10,
+            drive.getPose().getY(),
+            Rotation2d.fromDegrees(DriverStation.getAlliance().get() == Alliance.Blue ? 0 : 180));
+
+    return createPath(drive.getPose(), targetPose2d, 1);
   }
 
   public final HashMap<String, PathPlannerPath> AUTO_PATH = new HashMap<String, PathPlannerPath>();
