@@ -408,11 +408,11 @@ public class RobotContainer {
         break;
       case 3:
       case 5:
-        velocity = 3;
+        velocity = 2.8;
         accelaration = 3;
         break;
       case 7: // to reef
-        velocity = 3;
+        velocity = 2.7;
         accelaration = 3;
         break;
       case 2:
