@@ -13,8 +13,8 @@ public class SuperStructureState {
   public static final double SOURCE_ANGLE = 51;
 
   public static final double L1_HEIGHT = 0;
-  public static final double L2_HEIGHT = 15.5;
-  public static final double L3_HEIGHT = 34;
+  public static final double L2_HEIGHT = 15;
+  public static final double L3_HEIGHT = 34.5;
   public static final double L4_HEIGHT = 70;
 
   public static final double L1_ANGLE = 48.5;
@@ -30,7 +30,7 @@ public class SuperStructureState {
   public static final double PROCESSOR_ANGLE = 220;
   public static final double LOW_ALGAE_ANGLE = 210;
   public static final double MID_ALGAE_ANGLE = 210;
-  public static final double TOP_ALGAE_ANGLE = 105;
+  public static final double TOP_ALGAE_ANGLE = 115;
 
   // angle to pass the safty zone
   public static SuperStructureState STATE_SAFTY = new SuperStructureState("Safety", 180, 85);
