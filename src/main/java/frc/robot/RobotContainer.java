@@ -403,8 +403,14 @@ public class RobotContainer {
     double accelaration = 0;
     switch (route) {
       case 1:
+        velocity = 3;
+        accelaration = 3;
+        break;
       case 3:
       case 5:
+        velocity = 3;
+        accelaration = 3;
+        break;
       case 7: // to reef
         velocity = 3;
         accelaration = 3;
