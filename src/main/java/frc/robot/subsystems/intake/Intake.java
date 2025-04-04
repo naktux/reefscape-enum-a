@@ -69,7 +69,7 @@ public class Intake extends SubsystemBase {
         volts = 8;
         break;
       case IntakeCommand.Eject_Coral_L1:
-        volts = 6.3;
+        volts = 6;
         break;
       case IntakeCommand.Intake_Algae:
         volts = -5;

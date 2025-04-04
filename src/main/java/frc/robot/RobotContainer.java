@@ -403,23 +403,23 @@ public class RobotContainer {
     double accelaration = 0;
     switch (route) {
       case 1:
-        velocity = 3;
+        velocity = 2.8;
         accelaration = 3;
         break;
       case 3:
       case 5:
-        velocity = 2.8;
+        velocity = 2.6;
         accelaration = 3;
         break;
       case 7: // to reef
-        velocity = 2.7;
+        velocity = 2.5;
         accelaration = 3;
         break;
       case 2:
       case 4:
       case 6:
       case 8: // to source
-        velocity = 6;
+        velocity = 5.5;
         accelaration = 6;
         break;
       case 9: // barge
@@ -606,7 +606,9 @@ public class RobotContainer {
     return new IntakeCommand(this, false)
         .withTimeout(1)
         .alongWith(
-            Commands.waitSeconds(0.2).andThen(AutoBuilder.followPath(AUTO_PATH.get(autoName))))
+            Commands.waitSeconds(0.2)
+                .andThen(AutoBuilder.followPath(AUTO_PATH.get(autoName)))
+                .andThen(Commands.waitSeconds(0.3)))
         .alongWith(Commands.waitSeconds(0.25).andThen(new SetWristAndElevator(this, 0)));
   }
 
@@ -616,7 +618,7 @@ public class RobotContainer {
             .andThen(
                 Commands.waitSeconds(0.1)
                     .andThen(new SetWristAndElevator(this, 4))
-                    .andThen(Commands.waitSeconds(0.1))))
+                    .andThen(Commands.waitSeconds(0.5))))
         .alongWith(Commands.waitSeconds(0.4).andThen(AutoBuilder.followPath(AUTO_PATH.get(path))));
   }
 

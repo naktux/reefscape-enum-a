@@ -270,7 +270,7 @@ public class LimeLight extends SubsystemBase {
     LimelightHelpers.setCameraPose_RobotSpace(
         "",
         -0.30, // Forward offset (meters)
-        0.01, // Side offset (meters)
+        0.00, // Side offset (meters)
         0.254, // Height offset (meters)
         0.0, // Roll (degrees)
         0.0, // Pitch (degrees)
