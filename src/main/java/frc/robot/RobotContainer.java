@@ -620,6 +620,12 @@ public class RobotContainer {
                     .andThen(new SetWristAndElevator(this, 4))
                     .andThen(Commands.waitSeconds(0.5))))
         .alongWith(Commands.waitSeconds(0.4).andThen(AutoBuilder.followPath(AUTO_PATH.get(path))));
+    // return Commands.race(new IntakeCommand(this, true), Commands.waitSeconds(0.5))
+    // .andThen(AutoBuilder.followPath(AUTO_PATH.get(path)))
+    // .alongWith(
+    //     Commands.waitUntil(() -> intake.isCoralLoaded())
+    //         .andThen(new SetWristAndElevator(this, 4).andThen(Commands.waitSeconds(0.5))));
+
   }
 
   private Pose2d getInitialPose(String autoName) {
