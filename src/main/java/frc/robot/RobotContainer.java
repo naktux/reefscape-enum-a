@@ -407,6 +407,9 @@ public class RobotContainer {
         accelaration = 3;
         break;
       case 3:
+        velocity = 2.7;
+        accelaration = 3;
+        break;
       case 5:
         velocity = 2.6;
         accelaration = 3;
@@ -417,9 +420,12 @@ public class RobotContainer {
         break;
       case 2:
       case 4:
+        velocity = 5.5;
+        accelaration = 6;
+        break;
       case 6:
       case 8: // to source
-        velocity = 5.5;
+        velocity = 5.2;
         accelaration = 6;
         break;
       case 9: // barge
