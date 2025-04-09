@@ -229,6 +229,13 @@ public class RobotContainer {
             .alongWith(
               new SetWristAndElevator(this, 9)
                   .withInterruptBehavior(InterruptionBehavior.kCancelIncoming)));
+
+      controller
+          .a()
+          .and(controller.povDown())
+          .onTrue(new SetWristAndElevator(this, 9)
+                            .withInterruptBehavior(InterruptionBehavior.kCancelIncoming));
+          
     //endgame climb
     controller
         .back()
@@ -348,7 +355,9 @@ public class RobotContainer {
                         })));
     // 5. Align robot to Level 2 left
     controller
-        .povDown()
+        .a()
+        .negate()
+        .and(controller.povDown())
         .onTrue(
             new InstantCommand(
                     () -> {
