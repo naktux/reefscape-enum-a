@@ -33,7 +33,8 @@ public class SuperStructureState {
   public static final double TOP_ALGAE_ANGLE = 115;
 
   // angle to pass the safty zone
-  public static SuperStructureState STATE_SAFTY = new SuperStructureState("Safety", 180, 85);
+  public static SuperStructureState STATE_SAFTY = new SuperStructureState("Safety", 180, 80);
+  public static SuperStructureState STATE_ENDGAME = new SuperStructureState("EndGame", 15, 65);
   public static SuperStructureState STATE_SOURCE =
       new SuperStructureState("Source", SOURCE_HEIGHT, SOURCE_ANGLE);
 

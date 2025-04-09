@@ -47,6 +47,9 @@ public class SetWristAndElevator extends Command {
         case 4:
           robot.targetState = SuperStructureState.STATE_L4;
           break;
+        case 9:
+          robot.targetState = SuperStructureState.STATE_ENDGAME;
+          break;
         default:
           robot.targetState = SuperStructureState.STATE_SOURCE;
           break;
@@ -64,6 +67,9 @@ public class SetWristAndElevator extends Command {
           break;
         case 4:
           robot.targetState = SuperStructureState.STATE_ALGAE_TOP;
+          break;
+        case 9:
+          robot.targetState = SuperStructureState.STATE_ENDGAME;
           break;
         default:
           robot.targetState = SuperStructureState.STATE_SOURCE;
@@ -167,8 +173,17 @@ public class SetWristAndElevator extends Command {
           isFinished = true;
         }
       }
+    } else if (robot.targetState == SuperStructureState.STATE_ENDGAME) {
+      // set wrist
+      // along with set elevator
+      robot.wrist.setWristAngle(robot.targetState.angle);
+      robot.elevator.setElevatorHeight(robot.targetState.height);
+      if (robot.elevator.isDone(10).getAsBoolean()) {
+        robot.currentState = robot.targetState;
+        isFinished = true;
+      }
     } else {
-      isFinished = true;
+    isFinished = true;
     }
     SmartDashboard.putString("state", robot.currentState.name);
     SmartDashboard.putString("target state", robot.targetState.name);
@@ -181,6 +196,9 @@ public class SetWristAndElevator extends Command {
       // the same level, if previous not complete, redo
       robot.currentState = robot.desiredState;
       valid = true;
+    } else if (robot.currentState == SuperStructureState.STATE_SOURCE
+        && robot.targetState.name.startsWith("End")) {
+          valid = true;
     } else if (robot.currentState == SuperStructureState.STATE_SOURCE
         && robot.intake.isCoralLoaded()
         && robot.targetState.name.startsWith("Coral")) {

@@ -182,57 +182,63 @@ public class RobotContainer {
     elevator.setDefaultCommand(Commands.run(() -> {}, elevator));
     wrist.setDefaultCommand(Commands.run(() -> {}, wrist));
 
-    controller.a().and(controller.povLeft())
-      .onTrue(
-        new InstantCommand(
-                () -> {
-                  var path = GoClimb(1);
-                  if (path != null) {
-                    cmd = AutoBuilder.followPath(path);
-                    drive.isTracking = true;
-                    cmd.schedule();
-                  }
-                })
-            .andThen(
-                new InstantCommand(
+    controller
+        .a()
+        .and(controller.povLeft())
+        .onTrue(
+            new InstantCommand(
                     () -> {
-                      drive.isTracking = false;
-                    })));
+                      var path = GoClimb(1);
+                      if (path != null) {
+                        cmd = AutoBuilder.followPath(path);
+                        cmd.schedule();
+                      }
+                    })
+                    .alongWith(
+                      new SetWristAndElevator(this, 9)
+                          .withInterruptBehavior(InterruptionBehavior.kCancelIncoming)));
 
-    controller.a().and(controller.povUp())
-    .onTrue(
-      new InstantCommand(
-              () -> {
-                var path = GoClimb(2);
-                if (path != null) {
-                  cmd = AutoBuilder.followPath(path);
-                  drive.isTracking = true;
-                  cmd.schedule();
-                }
-              })
-          .andThen(
-              new InstantCommand(
-                  () -> {
-                    drive.isTracking = false;
-                  })));
+    controller
+        .a()
+        .and(controller.povUp())
+        .onTrue(
+          new InstantCommand(
+            () -> {
+              var path = GoClimb(2);
+              if (path != null) {
+                cmd = AutoBuilder.followPath(path);
+                cmd.schedule();
+              }
+            })
+            .alongWith(
+              new SetWristAndElevator(this, 9)
+                  .withInterruptBehavior(InterruptionBehavior.kCancelIncoming)));
 
-    controller.a().and(controller.povRight())
-    .onTrue(
-      new InstantCommand(
-              () -> {
-                var path = GoClimb(3);
-                if (path != null) {
-                  cmd = AutoBuilder.followPath(path);
-                  drive.isTracking = true;
-                  cmd.schedule();
-                }
-              })
-          .andThen(
-              new InstantCommand(
-                  () -> {
-                    drive.isTracking = false;
-                  })));
-              
+    controller
+        .a()
+        .and(controller.povRight())
+        .onTrue(
+          new InstantCommand(
+            () -> {
+              var path = GoClimb(3);
+              if (path != null) {
+                cmd = AutoBuilder.followPath(path);
+                cmd.schedule();
+              }
+            })
+            .alongWith(
+              new SetWristAndElevator(this, 9)
+                  .withInterruptBehavior(InterruptionBehavior.kCancelIncoming)));
+    //endgame climb
+    controller
+        .back()
+        .whileTrue(
+            new InstantCommand(
+                () -> {
+                  elevator.endgame = true;
+                  elevator.setElevatorHeight(-0);
+                }));
+
     setCameraCommand();
   }
 
@@ -294,7 +300,10 @@ public class RobotContainer {
                         })));
 
     // 3. Align robot to Level 3 left
-    controller.a().negate().and(controller.povLeft())
+    controller
+        .a()
+        .negate()
+        .and(controller.povLeft())
         .onTrue(
             new InstantCommand(
                     () -> {
@@ -315,7 +324,10 @@ public class RobotContainer {
                         })));
 
     // 4. Align robot to Level 3 Right
-    controller.a().negate().and(controller.povUp())
+    controller
+        .a()
+        .negate()
+        .and(controller.povUp())
         .onTrue(
             new InstantCommand(
                     () -> {
@@ -357,7 +369,10 @@ public class RobotContainer {
                         })));
 
     // 6. Align robot to Level 2 Right
-    controller.a().negate().and(controller.povRight())
+    controller
+        .a()
+        .negate()
+        .and(controller.povRight())
         .onTrue(
             new InstantCommand(
                     () -> {
@@ -442,10 +457,10 @@ public class RobotContainer {
     Pose2d startWayPoint = fromPose2d;
     Pose2d endWayPoint = targetPose2d;
     if (route != 2) { // make all route starighter, except route 2
-    // startWayPoint =
-    //     new Pose2d(fromPose2d.getTranslation(), getForwardRotation(fromPose2d, targetPose2d));
-    endWayPoint =
-        new Pose2d(targetPose2d.getTranslation(), getForwardRotation(fromPose2d, targetPose2d));
+      // startWayPoint =
+      //     new Pose2d(fromPose2d.getTranslation(), getForwardRotation(fromPose2d, targetPose2d));
+      endWayPoint =
+          new Pose2d(targetPose2d.getTranslation(), getForwardRotation(fromPose2d, targetPose2d));
     }
     List<Waypoint> waypoints = PathPlannerPath.waypointsFromPoses(startWayPoint, endWayPoint);
     double velocity = 0;
@@ -482,9 +497,9 @@ public class RobotContainer {
         accelaration = 1.5;
         break;
       case 10: // climb
-      velocity = 1.2;
-      accelaration = 1.5;
-      break;        
+        velocity = 1.2;
+        accelaration = 1.5;
+        break;
     }
 
     PathConstraints constraints =
@@ -541,7 +556,7 @@ public class RobotContainer {
         new Pose2d(drive.getPose().getX(), drive.getPose().getY(), drive.getPose().getRotation());
     return createPath(fromPose2d, targetPose2d, route);
   }
- 
+
   // auto barge Alignment for driver
   public PathPlannerPath GoBargeTarget() {
 
@@ -560,33 +575,33 @@ public class RobotContainer {
   }
 
   // auto climb Alignment for driver
-  //(~105 cm, ~214 cm, ~324 cm) from mid field to the center of the CAGE 402.5.
+  // (~105 cm, ~214 cm, ~324 cm) from mid field to the center of the CAGE 402.5.
   public PathPlannerPath GoClimb(int position) {
     boolean isBlue = DriverStation.getAlliance().get() == Alliance.Blue;
-    Translation2d position2D = new Translation2d(0,0);
+    Translation2d position2D = new Translation2d(0, 0);
     switch (position) {
-      case 1:   
-        position2D =  new Translation2d(8.775, isBlue?7.265:0.785);
+      case 1:
+        position2D = new Translation2d(8.775, isBlue ? 7.265 : 0.785);
         break;
-      case 2:        
-        position2D =  new Translation2d(8.775, isBlue?6.165:1.885);
+      case 2:
+        position2D = new Translation2d(8.775, isBlue ? 6.165 : 1.885);
         break;
-      case 3:        
-        position2D =  new Translation2d(8.775, isBlue?5.075:2.975);
-        break;    
+      case 3:
+        position2D = new Translation2d(8.775, isBlue ? 5.075 : 2.975);
+        break;
       default:
         break;
     }
 
-    if (position2D.getDistance(drive.getPose().getTranslation())> 3) {
+    if (position2D.getDistance(drive.getPose().getTranslation()) > 3) {
       return null;
     }
-  
-    Pose2d targetPose2d = new Pose2d(position2D,drive.getPose().getRotation());
+
+    Pose2d targetPose2d = new Pose2d(position2D, drive.getPose().getRotation());
 
     return createPath(drive.getPose(), targetPose2d, 10);
   }
-   
+
   public final HashMap<String, PathPlannerPath> AUTO_PATH = new HashMap<String, PathPlannerPath>();
 
   void setAutoPath() {

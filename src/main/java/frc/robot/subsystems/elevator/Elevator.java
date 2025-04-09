@@ -54,6 +54,7 @@ public class Elevator extends SubsystemBase {
   }
 
   private final ElevatorIOInputsAutoLogged inputs = new ElevatorIOInputsAutoLogged();
+  public boolean endgame = false;
 
   public Elevator() {
     talon = new TalonFX(11, "*");
@@ -112,17 +113,12 @@ public class Elevator extends SubsystemBase {
 
     Logger.processInputs("Elevator", inputs);
 
-    // if (Math.abs(targetHeight - inputs.elevatorHeight) < POS_SWITCH_THRESHOLD) {
-    //   if (targetHeight == SuperStructureState.SOURCE_HEIGHT
-    //       && Math.abs(targetHeight - inputs.elevatorHeight) < 0.5) { // degree
-    //     talon.setControl(new NeutralOut());
-    //   } else {
-    //     talon.setControl(
-    //         pPos.withPosition(
-    //             targetHeight / ELEVATOR_SPROCKET_PERIMETER * ELEVATOR_GEAR_REDUCTION));
-    //   }
-    // } else {
-    talon.setControl(pMmPos.withPosition(targetHeight / ELEVATOR_SPROCKET_PERIMETER));
+    if (endgame && Math.abs(targetHeight - inputs.elevatorHeight) < POS_SWITCH_THRESHOLD) {
+
+      setVoltage(-12);
+    } else {
+      talon.setControl(pMmPos.withPosition(targetHeight / ELEVATOR_SPROCKET_PERIMETER));
+    }
     // }
 
     if (DriverStation.isDisabled()) {
