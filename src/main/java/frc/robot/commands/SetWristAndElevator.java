@@ -120,7 +120,8 @@ public class SetWristAndElevator extends Command {
             isFinished = true;
           }
         }
-      } else if (robot.currentState == SuperStructureState.STATE_PROCESSOR) {
+      } else if (robot.currentState == SuperStructureState.STATE_PROCESSOR
+        || robot.currentState == SuperStructureState.STATE_ENDGAME) {
         // from processor to source
         robot.elevator.setElevatorHeight(robot.targetState.height);
         robot.currentState = robot.targetState;
@@ -183,7 +184,7 @@ public class SetWristAndElevator extends Command {
         isFinished = true;
       }
     } else {
-    isFinished = true;
+      isFinished = true;
     }
     SmartDashboard.putString("state", robot.currentState.name);
     SmartDashboard.putString("target state", robot.targetState.name);
@@ -198,7 +199,10 @@ public class SetWristAndElevator extends Command {
       valid = true;
     } else if (robot.currentState == SuperStructureState.STATE_SOURCE
         && robot.targetState.name.startsWith("End")) {
-          valid = true;
+      valid = true;
+    } else if (robot.currentState == SuperStructureState.STATE_ENDGAME
+        && robot.targetState == SuperStructureState.STATE_SOURCE) {
+      valid = false;
     } else if (robot.currentState == SuperStructureState.STATE_SOURCE
         && robot.intake.isCoralLoaded()
         && robot.targetState.name.startsWith("Coral")) {

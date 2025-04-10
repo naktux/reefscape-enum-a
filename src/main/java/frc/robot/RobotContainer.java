@@ -194,49 +194,50 @@ public class RobotContainer {
                         cmd.schedule();
                       }
                     })
-                    .alongWith(
-                      new SetWristAndElevator(this, 9)
-                          .withInterruptBehavior(InterruptionBehavior.kCancelIncoming)));
+                .alongWith(
+                    new SetWristAndElevator(this, 9)
+                        .withInterruptBehavior(InterruptionBehavior.kCancelIncoming)));
 
     controller
         .a()
         .and(controller.povUp())
         .onTrue(
-          new InstantCommand(
-            () -> {
-              var path = GoClimb(2);
-              if (path != null) {
-                cmd = AutoBuilder.followPath(path);
-                cmd.schedule();
-              }
-            })
-            .alongWith(
-              new SetWristAndElevator(this, 9)
-                  .withInterruptBehavior(InterruptionBehavior.kCancelIncoming)));
+            new InstantCommand(
+                    () -> {
+                      var path = GoClimb(2);
+                      if (path != null) {
+                        cmd = AutoBuilder.followPath(path);
+                        cmd.schedule();
+                      }
+                    })
+                .alongWith(
+                    new SetWristAndElevator(this, 9)
+                        .withInterruptBehavior(InterruptionBehavior.kCancelIncoming)));
 
     controller
         .a()
         .and(controller.povRight())
         .onTrue(
-          new InstantCommand(
-            () -> {
-              var path = GoClimb(3);
-              if (path != null) {
-                cmd = AutoBuilder.followPath(path);
-                cmd.schedule();
-              }
-            })
-            .alongWith(
-              new SetWristAndElevator(this, 9)
-                  .withInterruptBehavior(InterruptionBehavior.kCancelIncoming)));
+            new InstantCommand(
+                    () -> {
+                      var path = GoClimb(3);
+                      if (path != null) {
+                        cmd = AutoBuilder.followPath(path);
+                        cmd.schedule();
+                      }
+                    })
+                .alongWith(
+                    new SetWristAndElevator(this, 9)
+                        .withInterruptBehavior(InterruptionBehavior.kCancelIncoming)));
 
-      controller
-          .a()
-          .and(controller.povDown())
-          .onTrue(new SetWristAndElevator(this, 9)
-                            .withInterruptBehavior(InterruptionBehavior.kCancelIncoming));
-          
-    //endgame climb
+    controller
+        .a()
+        .and(controller.povDown())
+        .onTrue(
+            new SetWristAndElevator(this, 9)
+                .withInterruptBehavior(InterruptionBehavior.kCancelIncoming));
+
+    // endgame climb
     controller
         .back()
         .whileTrue(
@@ -244,7 +245,13 @@ public class RobotContainer {
                 () -> {
                   elevator.endgame = true;
                   elevator.setElevatorHeight(-0);
-                }));
+                  currentState = SuperStructureState.STATE_SOURCE;
+                }))
+        .whileFalse(
+          new InstantCommand(
+              () -> {
+                elevator.endgame = false;
+              }));
 
     setCameraCommand();
   }

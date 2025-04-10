@@ -41,6 +41,7 @@ public class Elevator extends SubsystemBase {
   // Hardware
   private final TalonFX talon;
   private final TalonFX followerTalon;
+  TalonFXConfiguration armTalonConfig = new TalonFXConfiguration();
 
   PositionVoltage pPos = new PositionVoltage(0);
   MotionMagicVoltage pMmPos = new MotionMagicVoltage(0);
@@ -62,7 +63,6 @@ public class Elevator extends SubsystemBase {
     followerTalon.setControl(new Follower(talon.getDeviceID(), false));
 
     // Configure motor
-    TalonFXConfiguration armTalonConfig = new TalonFXConfiguration();
     armTalonConfig.CurrentLimits.SupplyCurrentLimit = 40.0;
     armTalonConfig.CurrentLimits.SupplyCurrentLimitEnable = true;
     armTalonConfig.CurrentLimits.StatorCurrentLimit = 80;
@@ -113,10 +113,19 @@ public class Elevator extends SubsystemBase {
 
     Logger.processInputs("Elevator", inputs);
 
-    if (endgame && Math.abs(targetHeight - inputs.elevatorHeight) < POS_SWITCH_THRESHOLD) {
+    if (endgame){//} && Math.abs(targetHeight - inputs.elevatorHeight) < POS_SWITCH_THRESHOLD) {
 
-      setVoltage(-12);
+      // setVoltage(-12);
+      if(armTalonConfig.MotionMagic.MotionMagicCruiseVelocity!=10){
+        armTalonConfig.MotionMagic.MotionMagicCruiseVelocity = 10; 
+        tryUntilOk(5, () -> talon.getConfigurator().apply(armTalonConfig, 0.25));  
+      }
+      talon.setControl(pMmPos.withPosition(targetHeight / ELEVATOR_SPROCKET_PERIMETER));
     } else {
+      if(armTalonConfig.MotionMagic.MotionMagicCruiseVelocity!=150){
+        armTalonConfig.MotionMagic.MotionMagicCruiseVelocity = 150; 
+        tryUntilOk(5, () -> talon.getConfigurator().apply(armTalonConfig, 0.25));  
+      }
       talon.setControl(pMmPos.withPosition(targetHeight / ELEVATOR_SPROCKET_PERIMETER));
     }
     // }
