@@ -472,12 +472,12 @@ public class RobotContainer {
   public PathPlannerPath createPath(Pose2d fromPose2d, Pose2d targetPose2d, int route) {
     Pose2d startWayPoint = fromPose2d;
     Pose2d endWayPoint = targetPose2d;
-    if (route != 2) { // make all route starighter, except route 2
-      // startWayPoint =
-      //     new Pose2d(fromPose2d.getTranslation(), getForwardRotation(fromPose2d, targetPose2d));
-      endWayPoint =
-          new Pose2d(targetPose2d.getTranslation(), getForwardRotation(fromPose2d, targetPose2d));
-    }
+    // if (route != 2) { // make all route starighter, except route 2
+    startWayPoint =
+        new Pose2d(fromPose2d.getTranslation(), getForwardRotation(fromPose2d, targetPose2d));
+    endWayPoint =
+        new Pose2d(targetPose2d.getTranslation(), getForwardRotation(fromPose2d, targetPose2d));
+    // }
     List<Waypoint> waypoints = PathPlannerPath.waypointsFromPoses(startWayPoint, endWayPoint);
     double velocity = 0;
     double accelaration = 0;
