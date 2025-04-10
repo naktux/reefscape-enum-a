@@ -244,14 +244,14 @@ public class RobotContainer {
             new InstantCommand(
                 () -> {
                   elevator.endgame = true;
-                  elevator.setElevatorHeight(-0);
                   currentState = SuperStructureState.STATE_SOURCE;
+                  elevator.setElevatorHeight(-0);
                 }))
         .whileFalse(
-          new InstantCommand(
-              () -> {
-                elevator.endgame = false;
-              }));
+            new InstantCommand(
+                () -> {
+                  elevator.endgame = false;
+                }));
 
     setCameraCommand();
   }

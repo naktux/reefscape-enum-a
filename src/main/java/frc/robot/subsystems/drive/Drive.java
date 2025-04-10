@@ -411,8 +411,10 @@ public class Drive extends SubsystemBase {
 
     // update rotation
     LimelightHelpers.PoseEstimate mt1 = LimelightHelpers.getBotPoseEstimate_wpiBlue("limelight");
-    this.addVisionMeasurement(
-        mt1.pose, mt1.timestampSeconds, VecBuilder.fill(Double.MAX_VALUE, Double.MAX_VALUE, 0.7));
+    if (mt1 != null) {
+      this.addVisionMeasurement(
+          mt1.pose, mt1.timestampSeconds, VecBuilder.fill(Double.MAX_VALUE, Double.MAX_VALUE, 0.7));
+    }
 
     // update position
     boolean doRejectUpdate = false;
