@@ -32,7 +32,6 @@ public class Elevator extends SubsystemBase {
   public static final double ELEVATOR_GEAR_REDUCTION = 6.0;
   public static final double ELEVATOR_SPROCKET_PERIMETER =
       Units.inchesToMeters(5.5) * 100; // inches
-  private static final double POS_SWITCH_THRESHOLD = 2;
   public static final double minHeight = 0;
   public static final double maxHeight = 81.5;
 
@@ -64,8 +63,8 @@ public class Elevator extends SubsystemBase {
 
     // Configure motor
     armTalonConfig.CurrentLimits.SupplyCurrentLimit = 40.0;
-    armTalonConfig.CurrentLimits.SupplyCurrentLimitEnable = true;
     armTalonConfig.CurrentLimits.StatorCurrentLimit = 80;
+    armTalonConfig.CurrentLimits.SupplyCurrentLimitEnable = true;
     armTalonConfig.CurrentLimits.StatorCurrentLimitEnable = true;
     armTalonConfig.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;
     armTalonConfig.MotorOutput.NeutralMode = NeutralModeValue.Brake;
@@ -113,22 +112,11 @@ public class Elevator extends SubsystemBase {
 
     Logger.processInputs("Elevator", inputs);
 
-    if (endgame) { // } && Math.abs(targetHeight - inputs.elevatorHeight) < POS_SWITCH_THRESHOLD) {
-
-      // setVoltage(-12);
-      if (armTalonConfig.MotionMagic.MotionMagicCruiseVelocity != 1) {
-        armTalonConfig.MotionMagic.MotionMagicCruiseVelocity = 1;
-        tryUntilOk(5, () -> talon.getConfigurator().apply(armTalonConfig, 0.25));
-      }
-      talon.setControl(pMmPos.withPosition(targetHeight / ELEVATOR_SPROCKET_PERIMETER));
+    if (endgame) {
+      setVoltage(-12);
     } else {
-      if (armTalonConfig.MotionMagic.MotionMagicCruiseVelocity != 150) {
-        armTalonConfig.MotionMagic.MotionMagicCruiseVelocity = 150;
-        tryUntilOk(5, () -> talon.getConfigurator().apply(armTalonConfig, 0.25));
-      }
       talon.setControl(pMmPos.withPosition(targetHeight / ELEVATOR_SPROCKET_PERIMETER));
     }
-    // }
 
     if (DriverStation.isDisabled()) {
       talon.setControl(new NeutralOut());
