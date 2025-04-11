@@ -24,7 +24,6 @@ import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.XboxController;
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Command.InterruptionBehavior;
 import edu.wpi.first.wpilibj2.command.Commands;
@@ -623,49 +622,59 @@ public class RobotContainer {
   void setAutoPath() {
 
     // blue_middle
-    AUTO_PATH.put("blue_middle1", getPath("blue_middle", 1));
+    AUTO_PATH.put("blue_middle1", getMiddleAutoPath("blue_middle", 1));
+    AUTO_PATH.put("blue_middle2", getMiddleAutoPath("blue_middle", 2));
+    AUTO_PATH.put("blue_middle3", getMiddleAutoPath("blue_middle", 3));
+    AUTO_PATH.put("blue_middle4", getMiddleAutoPath("blue_middle", 4));
+    AUTO_PATH.put("blue_middle5", getMiddleAutoPath("blue_middle", 5));
+    AUTO_PATH.put("blue_middle6", getMiddleAutoPath("blue_middle", 6));
     // red_middle
-    AUTO_PATH.put("red_middle1", getPath("red_middle", 1));
+    AUTO_PATH.put("red_middle1", getMiddleAutoPath("red_middle", 1));
+    AUTO_PATH.put("red_middle2", getMiddleAutoPath("red_middle", 2));
+    AUTO_PATH.put("red_middle3", getMiddleAutoPath("red_middle", 3));
+    AUTO_PATH.put("red_middle4", getMiddleAutoPath("red_middle", 4));
+    AUTO_PATH.put("red_middle5", getMiddleAutoPath("red_middle", 5));
+    AUTO_PATH.put("red_middle6", getMiddleAutoPath("red_middle", 6));
 
     // blue_left
-    AUTO_PATH.put("blue_left1", getPath("blue_left", 1));
-    AUTO_PATH.put("blue_left2", getPath("blue_left", 2));
-    AUTO_PATH.put("blue_left3", getPath("blue_left", 3));
-    AUTO_PATH.put("blue_left4", getPath("blue_left", 4));
-    AUTO_PATH.put("blue_left5", getPath("blue_left", 5));
-    AUTO_PATH.put("blue_left6", getPath("blue_left", 6));
-    AUTO_PATH.put("blue_left7", getPath("blue_left", 7));
-    AUTO_PATH.put("blue_left8", getPath("blue_left", 8));
+    AUTO_PATH.put("blue_left1", getSideAutoPath("blue_left", 1));
+    AUTO_PATH.put("blue_left2", getSideAutoPath("blue_left", 2));
+    AUTO_PATH.put("blue_left3", getSideAutoPath("blue_left", 3));
+    AUTO_PATH.put("blue_left4", getSideAutoPath("blue_left", 4));
+    AUTO_PATH.put("blue_left5", getSideAutoPath("blue_left", 5));
+    AUTO_PATH.put("blue_left6", getSideAutoPath("blue_left", 6));
+    AUTO_PATH.put("blue_left7", getSideAutoPath("blue_left", 7));
+    AUTO_PATH.put("blue_left8", getSideAutoPath("blue_left", 8));
 
     // blue_right
-    AUTO_PATH.put("blue_right1", getPath("blue_right", 1));
-    AUTO_PATH.put("blue_right2", getPath("blue_right", 2));
-    AUTO_PATH.put("blue_right3", getPath("blue_right", 3));
-    AUTO_PATH.put("blue_right4", getPath("blue_right", 4));
-    AUTO_PATH.put("blue_right5", getPath("blue_right", 5));
-    AUTO_PATH.put("blue_right6", getPath("blue_right", 6));
-    AUTO_PATH.put("blue_right7", getPath("blue_right", 7));
-    AUTO_PATH.put("blue_right8", getPath("blue_right", 8));
+    AUTO_PATH.put("blue_right1", getSideAutoPath("blue_right", 1));
+    AUTO_PATH.put("blue_right2", getSideAutoPath("blue_right", 2));
+    AUTO_PATH.put("blue_right3", getSideAutoPath("blue_right", 3));
+    AUTO_PATH.put("blue_right4", getSideAutoPath("blue_right", 4));
+    AUTO_PATH.put("blue_right5", getSideAutoPath("blue_right", 5));
+    AUTO_PATH.put("blue_right6", getSideAutoPath("blue_right", 6));
+    AUTO_PATH.put("blue_right7", getSideAutoPath("blue_right", 7));
+    AUTO_PATH.put("blue_right8", getSideAutoPath("blue_right", 8));
 
     // red_left
-    AUTO_PATH.put("red_left1", getPath("red_left", 1));
-    AUTO_PATH.put("red_left2", getPath("red_left", 2));
-    AUTO_PATH.put("red_left3", getPath("red_left", 3));
-    AUTO_PATH.put("red_left4", getPath("red_left", 4));
-    AUTO_PATH.put("red_left5", getPath("red_left", 5));
-    AUTO_PATH.put("red_left6", getPath("red_left", 6));
-    AUTO_PATH.put("red_left7", getPath("red_left", 7));
-    AUTO_PATH.put("red_left8", getPath("red_left", 8));
+    AUTO_PATH.put("red_left1", getSideAutoPath("red_left", 1));
+    AUTO_PATH.put("red_left2", getSideAutoPath("red_left", 2));
+    AUTO_PATH.put("red_left3", getSideAutoPath("red_left", 3));
+    AUTO_PATH.put("red_left4", getSideAutoPath("red_left", 4));
+    AUTO_PATH.put("red_left5", getSideAutoPath("red_left", 5));
+    AUTO_PATH.put("red_left6", getSideAutoPath("red_left", 6));
+    AUTO_PATH.put("red_left7", getSideAutoPath("red_left", 7));
+    AUTO_PATH.put("red_left8", getSideAutoPath("red_left", 8));
 
     // red_right
-    AUTO_PATH.put("red_right1", getPath("red_right", 1));
-    AUTO_PATH.put("red_right2", getPath("red_right", 2));
-    AUTO_PATH.put("red_right3", getPath("red_right", 3));
-    AUTO_PATH.put("red_right4", getPath("red_right", 4));
-    AUTO_PATH.put("red_right5", getPath("red_right", 5));
-    AUTO_PATH.put("red_right6", getPath("red_right", 6));
-    AUTO_PATH.put("red_right7", getPath("red_right", 7));
-    AUTO_PATH.put("red_right8", getPath("red_right", 8));
+    AUTO_PATH.put("red_right1", getSideAutoPath("red_right", 1));
+    AUTO_PATH.put("red_right2", getSideAutoPath("red_right", 2));
+    AUTO_PATH.put("red_right3", getSideAutoPath("red_right", 3));
+    AUTO_PATH.put("red_right4", getSideAutoPath("red_right", 4));
+    AUTO_PATH.put("red_right5", getSideAutoPath("red_right", 5));
+    AUTO_PATH.put("red_right6", getSideAutoPath("red_right", 6));
+    AUTO_PATH.put("red_right7", getSideAutoPath("red_right", 7));
+    AUTO_PATH.put("red_right8", getSideAutoPath("red_right", 8));
   }
 
   /**
@@ -673,12 +682,37 @@ public class RobotContainer {
    *
    * @return the command to run in autonomous
    */
-  public Command getAutonomousCommand(int path) {
-    SmartDashboard.putNumber("Current Path", path);
-
-    String autoName = autoChooser.get().getName();
+  public Command getAutonomousCommand(int i) {
     Command autoCommand = null;
+    String autoName = autoChooser.get().getName();
+    if (autoName.contains("middle")) {
+      autoCommand =
+          getMiddleAutoCommand(autoName, 1)
+              .andThen(getMiddleAutoCommand(autoName, 2))
+              .andThen(getMiddleAutoCommand(autoName, 3))
+              .andThen(getMiddleAutoCommand(autoName, 4))
+              .andThen(getMiddleAutoCommand(autoName, 5))
+              .andThen(getMiddleAutoCommand(autoName, 6));
 
+    } else {
+      // side auto
+      autoCommand =
+          getSideAutoCommand(autoName, 1)
+              .andThen(getSideAutoCommand(autoName, 2))
+              .andThen(getSideAutoCommand(autoName, 3))
+              .andThen(getSideAutoCommand(autoName, 4))
+              .andThen(getSideAutoCommand(autoName, 5))
+              .andThen(getSideAutoCommand(autoName, 6))
+              .andThen(getSideAutoCommand(autoName, 7))
+              .andThen(getSideAutoCommand(autoName, 8));
+    }
+    return autoCommand;
+  }
+
+  // middle auton
+  private Command getMiddleAutoCommand(String autoName, int path) {
+
+    Command autoCommand = null;
     if (path == 1) {
       if (!LimelightHelpers.getTV("limelight")) {
         // if limelight not working, use preplanned inital pose, otherwise use use limelight pose
@@ -689,34 +723,65 @@ public class RobotContainer {
               .alongWith((Commands.waitSeconds(0.2)).andThen(new SetWristAndElevator(this, 4)));
 
     } else if (path == 2) { // path2 shoot, go to source
-
-      autoCommand = gotoSource(autoName + 2);
+      autoCommand =
+          new IntakeCommand(this, false)
+              .withTimeout(1)
+              .alongWith(
+                  Commands.waitSeconds(0.2)
+                      .andThen(AutoBuilder.followPath(AUTO_PATH.get(autoName + 2)))
+                      .andThen(Commands.waitSeconds(0.3)))
+              .alongWith(Commands.waitSeconds(0.5).andThen(new SetWristAndElevator(this, 1)));
 
     } else if (path == 3) {
-
-      autoCommand = sourceToReef(autoName + 3); // path3: source to reef 2
+      autoCommand =
+          AutoBuilder.followPath(AUTO_PATH.get(autoName + 3)) // path1: go to reef 1
+              .alongWith(new IntakeCommand(this, true));
 
     } else if (path == 4) {
-
-      autoCommand = gotoSource(autoName + 4); // path4: shoot go to source
+      autoCommand =
+          (Commands.waitSeconds(0.5)
+                  .andThen(new SetWristAndElevator(this, 4))
+                  .andThen(Commands.waitSeconds(0.5)))
+              .alongWith(
+                  Commands.waitSeconds(0.2)
+                      .andThen(AutoBuilder.followPath(AUTO_PATH.get(autoName + 4))));
 
     } else if (path == 5) {
-
-      autoCommand = sourceToReef(autoName + 5); // path5: source to reef 3
-
+      autoCommand = Commands.waitSeconds(10); // path5: source to reef 3
     } else if (path == 6) {
+      autoCommand = Commands.waitSeconds(0.2); // path6: shoot go to source
+    }
+    return autoCommand;
+  }
 
+  // left and right auton
+  public Command getSideAutoCommand(String autoName, int path) {
+    // SmartDashboard.putNumber("Current Path", path);
+    Command autoCommand = null;
+    if (path == 1) {
+      if (!LimelightHelpers.getTV("limelight")) {
+        // if limelight not working, use preplanned inital pose, otherwise use use limelight pose
+        drive.setPose(getInitialPose(autoName));
+      }
+      autoCommand =
+          AutoBuilder.followPath(AUTO_PATH.get(autoName + 1)) // path1: go to reef 1
+              .alongWith((Commands.waitSeconds(0.2)).andThen(new SetWristAndElevator(this, 4)));
+
+    } else if (path == 2) { // path2 shoot, go to source
+      autoCommand = gotoSource(autoName + 2);
+    } else if (path == 3) {
+      autoCommand = sourceToReef(autoName + 3); // path3: source to reef 2
+    } else if (path == 4) {
+      autoCommand = gotoSource(autoName + 4); // path4: shoot go to source
+    } else if (path == 5) {
+      autoCommand = sourceToReef(autoName + 5); // path5: source to reef 3
+    } else if (path == 6) {
       autoCommand = gotoSource(autoName + 6); // path6: shoot go to source
-
     } else if (path == 7) {
-
       autoCommand = sourceToReef(autoName + 7); // path7: source to reef 4
-
     } else if (path == 8) {
-
       autoCommand = gotoSource(autoName + 8); // path8: shoot go to source
     }
-
     return autoCommand;
   }
 
@@ -731,19 +796,18 @@ public class RobotContainer {
   }
 
   private Command sourceToReef(String path) {
-
-    return (new IntakeCommand(this, true)
-            .andThen(
-                Commands.waitSeconds(0.1)
-                    .andThen(new SetWristAndElevator(this, 4))
-                    .andThen(Commands.waitSeconds(0.5))))
-        .alongWith(Commands.waitSeconds(0.4).andThen(AutoBuilder.followPath(AUTO_PATH.get(path))));
-    // return Commands.race(new IntakeCommand(this, true), Commands.waitSeconds(0.5))
-    // .andThen(AutoBuilder.followPath(AUTO_PATH.get(path)))
-    // .alongWith(
-    //     Commands.waitUntil(() -> intake.isCoralLoaded())
-    //         .andThen(new SetWristAndElevator(this, 4).andThen(Commands.waitSeconds(0.5))));
-
+    // return (new IntakeCommand(this, true)
+    //         .andThen(
+    //             Commands.waitSeconds(0.1)
+    //                 .andThen(new SetWristAndElevator(this, 4))
+    //                 .andThen(Commands.waitSeconds(0.5))))
+    //
+    // .alongWith(Commands.waitSeconds(0.4).andThen(AutoBuilder.followPath(AUTO_PATH.get(path))));
+    return Commands.race(new IntakeCommand(this, true), Commands.waitSeconds(0.5))
+        .andThen(AutoBuilder.followPath(AUTO_PATH.get(path)))
+        .alongWith(
+            Commands.waitUntil(() -> intake.isCoralLoaded())
+                .andThen(new SetWristAndElevator(this, 4).andThen(Commands.waitSeconds(0.5))));
   }
 
   private Pose2d getInitialPose(String autoName) {
@@ -751,7 +815,9 @@ public class RobotContainer {
 
     switch (autoName) {
       case "blue_middle":
-        startPose2d = new Pose2d(6, 3.88, Rotation2d.fromDegrees(0));
+        startPose2d =
+            new Pose2d(
+                7.1, vision.APRILTAG_TARGET_POSE.get("21R5").getY(), Rotation2d.fromDegrees(0));
         break;
       case "blue_left":
         startPose2d = new Pose2d(7, 6.17, Rotation2d.fromDegrees(45));
@@ -760,7 +826,9 @@ public class RobotContainer {
         startPose2d = new Pose2d(7, 1.87, Rotation2d.fromDegrees(-45));
         break;
       case "red_middle":
-        startPose2d = new Pose2d(10.4, 3.88, Rotation2d.fromDegrees(180));
+        startPose2d =
+            new Pose2d(
+                10.5, vision.APRILTAG_TARGET_POSE.get("10R5").getY(), Rotation2d.fromDegrees(180));
         break;
       case "red_left":
         startPose2d = new Pose2d(10.55, 1.87, Rotation2d.fromDegrees(-135));
@@ -833,6 +901,12 @@ public class RobotContainer {
           case "red_right":
             targetPose2d = vision.APRILTAG_TARGET_POSE.get("8L5");
             break;
+          case "blue_middle":
+            targetPose2d = vision.APRILTAG_TARGET_POSE.get("21F");
+            break;
+          case "red_middle":
+            targetPose2d = vision.APRILTAG_TARGET_POSE.get("10F");
+            break;
         }
         break;
       case 3:
@@ -849,6 +923,12 @@ public class RobotContainer {
             break;
           case "red_right":
             targetPose2d = vision.APRILTAG_TARGET_POSE.get("8R5");
+            break;
+          case "blue_middle":
+            targetPose2d = vision.APRILTAG_TARGET_POSE.get("21");
+            break;
+          case "red_middle":
+            targetPose2d = vision.APRILTAG_TARGET_POSE.get("10");
             break;
         }
         break;
@@ -867,13 +947,19 @@ public class RobotContainer {
           case "red_right":
             targetPose2d = vision.APRILTAG_TARGET_POSE.get("7R5");
             break;
+          case "blue_middle":
+            targetPose2d = new Pose2d(8.3, 5, Rotation2d.fromDegrees(0));
+            break;
+          case "red_middle":
+            targetPose2d = new Pose2d(9.2, 3, Rotation2d.fromDegrees(180));
+            break;
         }
         break;
     }
     return targetPose2d;
   }
 
-  private PathPlannerPath getPath(String autoName, int number) {
+  private PathPlannerPath getSideAutoPath(String autoName, int number) {
 
     Pose2d from = null;
     Pose2d to = null;
@@ -909,6 +995,39 @@ public class RobotContainer {
       case 8: // to fourth source
         from = getPosition(autoName, 4);
         to = getPosition(autoName, 0);
+        break;
+    }
+    return createPath(from, to, number);
+  }
+
+  private PathPlannerPath getMiddleAutoPath(String autoName, int number) {
+
+    Pose2d from = null;
+    Pose2d to = null;
+    switch (number) {
+      case 1: // to first reef
+        from = getInitialPose(autoName);
+        to = getPosition(autoName, 1);
+        break;
+      case 2: // to back off
+        from = getPosition(autoName, 1);
+        to = getPosition(autoName, 2);
+        break;
+      case 3: // to take algea
+        from = getPosition(autoName, 2);
+        to = getPosition(autoName, 3);
+        break;
+      case 4: // to barge
+        from = getPosition(autoName, 3);
+        to = getPosition(autoName, 4);
+        break;
+      case 5: // to second algea
+        from = getPosition(autoName, 4);
+        to = getPosition(autoName, 4);
+        break;
+      case 6: // to second barge
+        from = getPosition(autoName, 4);
+        to = getPosition(autoName, 4);
         break;
     }
     return createPath(from, to, number);

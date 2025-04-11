@@ -126,18 +126,9 @@ public class Robot extends LoggedRobot {
   @Override
   public void autonomousInit() {
     robotContainer.drive.isTracking = true;
-    autonomousCommand =
-        robotContainer
-            .getAutonomousCommand(1)
-            .andThen(
-                robotContainer
-                    .getAutonomousCommand(2)
-                    .andThen(robotContainer.getAutonomousCommand(3))
-                    .andThen(robotContainer.getAutonomousCommand(4))
-                    .andThen(robotContainer.getAutonomousCommand(5))
-                    .andThen(robotContainer.getAutonomousCommand(6))
-                    .andThen(robotContainer.getAutonomousCommand(7))
-                    .andThen(robotContainer.getAutonomousCommand(8)));
+
+    autonomousCommand = robotContainer.getAutonomousCommand(1);
+
     autonomousCommand.schedule();
 
     // schedule the autonomous command (example)

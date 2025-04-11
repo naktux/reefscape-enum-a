@@ -53,6 +53,8 @@ public class LimeLight extends SubsystemBase {
       new Transform2d(0.35, 0, Rotation2d.fromDegrees(180));
   private static final Transform2d transform_algae =
       new Transform2d(0.55, 0, Rotation2d.fromDegrees(0));
+  private static final Transform2d transform_algae_front =
+      new Transform2d(1.55, 0, Rotation2d.fromDegrees(0));
 
   private static final Transform2d transform_left =
       new Transform2d(offset_forward, offset_side, Rotation2d.fromDegrees(0));
@@ -209,6 +211,14 @@ public class LimeLight extends SubsystemBase {
         "19R5", TAG_LAYOUT.getTagPose(19).get().toPose2d().transformBy(transform_right_level5));
     APRILTAG_TARGET_POSE.put(
         "20R5", TAG_LAYOUT.getTagPose(20).get().toPose2d().transformBy(transform_right_level5));
+    APRILTAG_TARGET_POSE.put(
+        "21R5", TAG_LAYOUT.getTagPose(21).get().toPose2d().transformBy(transform_right_level5));
+    APRILTAG_TARGET_POSE.put(
+        "21R5", TAG_LAYOUT.getTagPose(21).get().toPose2d().transformBy(transform_right_level5));
+    APRILTAG_TARGET_POSE.put(
+        "21F", TAG_LAYOUT.getTagPose(21).get().toPose2d().transformBy(transform_algae_front));
+    APRILTAG_TARGET_POSE.put(
+        "21", TAG_LAYOUT.getTagPose(21).get().toPose2d().transformBy(transform_algae));
     APRILTAG_TARGET_POSE.put(
         "21R5", TAG_LAYOUT.getTagPose(21).get().toPose2d().transformBy(transform_right_level5));
     APRILTAG_TARGET_POSE.put(
