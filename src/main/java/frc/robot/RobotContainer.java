@@ -245,6 +245,7 @@ public class RobotContainer {
                   elevator.endgame = true;
                   currentState = SuperStructureState.STATE_SOURCE;
                   elevator.setElevatorHeight(-0);
+                  wrist.setWristAngle(SuperStructureState.STATE_SOURCE.angle);
                 }))
         .whileFalse(
             new InstantCommand(

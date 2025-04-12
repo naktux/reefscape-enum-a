@@ -62,8 +62,8 @@ public class Elevator extends SubsystemBase {
     followerTalon.setControl(new Follower(talon.getDeviceID(), false));
 
     // Configure motor
-    armTalonConfig.CurrentLimits.SupplyCurrentLimit = 50.0;
-    armTalonConfig.CurrentLimits.StatorCurrentLimit = 100;
+    armTalonConfig.CurrentLimits.SupplyCurrentLimit = 60.0;
+    armTalonConfig.CurrentLimits.StatorCurrentLimit = 120;
     armTalonConfig.CurrentLimits.SupplyCurrentLimitEnable = true;
     armTalonConfig.CurrentLimits.StatorCurrentLimitEnable = true;
     armTalonConfig.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;
