@@ -1041,6 +1041,16 @@ public class RobotContainer {
             targetPose2d = vision.APRILTAG_TARGET_POSE.get("7R5");
             break;
           case "blue_middle":
+            targetPose2d = vision.APRILTAG_TARGET_POSE.get("20");;
+            break;
+          case "red_middle":
+            targetPose2d = vision.APRILTAG_TARGET_POSE.get("11");;
+            break;
+        }
+        case 5:
+        // third target
+        switch (autoName) {
+          case "blue_middle":
             targetPose2d = new Pose2d(8.3, 5, Rotation2d.fromDegrees(0));
             break;
           case "red_middle":
@@ -1116,10 +1126,10 @@ public class RobotContainer {
         break;
       case 5: // to second algea
         from = getPosition(autoName, 4);
-        to = getPosition(autoName, 4);
+        to = getPosition(autoName, 5);
         break;
       case 6: // to second barge
-        from = getPosition(autoName, 4);
+        from = getPosition(autoName, 5);
         to = getPosition(autoName, 4);
         break;
     }
