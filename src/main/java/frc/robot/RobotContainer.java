@@ -556,11 +556,11 @@ public class RobotContainer {
   public PathPlannerPath createMiddlePath(Pose2d fromPose2d, Pose2d targetPose2d, int route) {
     Pose2d startWayPoint = fromPose2d;
     Pose2d endWayPoint = targetPose2d;
-    if (route <4 ) {//first 3 route are straight
-    startWayPoint =
-        new Pose2d(fromPose2d.getTranslation(), getForwardRotation(fromPose2d, targetPose2d));
-    endWayPoint =
-        new Pose2d(targetPose2d.getTranslation(), getForwardRotation(fromPose2d, targetPose2d));
+    if (route < 4) { // first 3 route are straight
+      startWayPoint =
+          new Pose2d(fromPose2d.getTranslation(), getForwardRotation(fromPose2d, targetPose2d));
+      endWayPoint =
+          new Pose2d(targetPose2d.getTranslation(), getForwardRotation(fromPose2d, targetPose2d));
     }
     List<Waypoint> waypoints = PathPlannerPath.waypointsFromPoses(startWayPoint, endWayPoint);
     double velocity = 0;
@@ -625,7 +625,6 @@ public class RobotContainer {
 
     return path;
   }
-
 
   // auto reef Alignment for driver
   public PathPlannerPath GoReefTarget(boolean isLeft, int level, int route) {
@@ -824,26 +823,26 @@ public class RobotContainer {
 
     } else if (path == 5) {
       autoCommand =
-      new IntakeCommand(this, false)
-          .withTimeout(3)
-          .andThen(
-              Commands.waitSeconds(0.2)
-                  .andThen(AutoBuilder.followPath(AUTO_PATH.get(autoName + 5)))
-                  .andThen(Commands.waitSeconds(0.3))
-          .alongWith(Commands.waitSeconds(0.5).andThen(new SetWristAndElevator(this, 3)))
-          .alongWith(new IntakeCommand(this, true)));      
+          new IntakeCommand(this, false)
+              .withTimeout(3)
+              .andThen(
+                  Commands.waitSeconds(0.2)
+                      .andThen(AutoBuilder.followPath(AUTO_PATH.get(autoName + 5)))
+                      .andThen(Commands.waitSeconds(0.3))
+                      .alongWith(
+                          Commands.waitSeconds(0.5).andThen(new SetWristAndElevator(this, 3)))
+                      .alongWith(new IntakeCommand(this, true)));
     } else if (path == 6) {
       autoCommand =
           (Commands.waitSeconds(0.5)
                   .andThen(new SetWristAndElevator(this, 4))
                   .andThen(Commands.waitSeconds(0.5))
-              .alongWith(
-                  Commands.waitSeconds(0.2)
-                      .andThen(AutoBuilder.followPath(AUTO_PATH.get(autoName + 6)))))
-              .andThen( new IntakeCommand(this, false))
+                  .alongWith(
+                      Commands.waitSeconds(0.2)
+                          .andThen(AutoBuilder.followPath(AUTO_PATH.get(autoName + 6)))))
+              .andThen(new IntakeCommand(this, false))
               .andThen(Commands.waitSeconds(0.5))
-              .andThen(new SetWristAndElevator(this, 0)); 
-      
+              .andThen(new SetWristAndElevator(this, 0));
     }
     return autoCommand;
   }
@@ -909,9 +908,7 @@ public class RobotContainer {
 
     switch (autoName) {
       case "blue_middle":
-        startPose2d =
-            new Pose2d(
-                7.1, 4.186, Rotation2d.fromDegrees(0));
+        startPose2d = new Pose2d(7.1, 4.186, Rotation2d.fromDegrees(0));
         break;
       case "blue_left":
         startPose2d = new Pose2d(7, 6.17, Rotation2d.fromDegrees(45));
@@ -920,9 +917,7 @@ public class RobotContainer {
         startPose2d = new Pose2d(7, 1.87, Rotation2d.fromDegrees(-45));
         break;
       case "red_middle":
-        startPose2d =
-            new Pose2d(
-                10.5, 3.861, Rotation2d.fromDegrees(180));
+        startPose2d = new Pose2d(10.5, 3.861, Rotation2d.fromDegrees(180));
         break;
       case "red_left":
         startPose2d = new Pose2d(10.55, 1.87, Rotation2d.fromDegrees(-135));
@@ -1042,13 +1037,15 @@ public class RobotContainer {
             targetPose2d = vision.APRILTAG_TARGET_POSE.get("7R5");
             break;
           case "blue_middle":
-            targetPose2d = vision.APRILTAG_TARGET_POSE.get("20");;
+            targetPose2d = vision.APRILTAG_TARGET_POSE.get("20");
+            ;
             break;
           case "red_middle":
-            targetPose2d = vision.APRILTAG_TARGET_POSE.get("11");;
+            targetPose2d = vision.APRILTAG_TARGET_POSE.get("11");
+            ;
             break;
         }
-        case 5:
+      case 5:
         // third target
         switch (autoName) {
           case "blue_middle":
