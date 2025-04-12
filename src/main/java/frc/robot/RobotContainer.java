@@ -468,7 +468,7 @@ public class RobotContainer {
   }
 
   ///
-  public PathPlannerPath createPath(Pose2d fromPose2d, Pose2d targetPose2d, int route) {
+  public PathPlannerPath createSidePath(Pose2d fromPose2d, Pose2d targetPose2d, int route) {
     Pose2d startWayPoint = fromPose2d;
     Pose2d endWayPoint = targetPose2d;
     // if (route != 2) { // make all route starighter, except route 2
@@ -551,6 +551,81 @@ public class RobotContainer {
     return path;
   }
 
+  ///
+  public PathPlannerPath createMiddlePath(Pose2d fromPose2d, Pose2d targetPose2d, int route) {
+    Pose2d startWayPoint = fromPose2d;
+    Pose2d endWayPoint = targetPose2d;
+    if (route <4 ) {//first 3 route are straight
+    startWayPoint =
+        new Pose2d(fromPose2d.getTranslation(), getForwardRotation(fromPose2d, targetPose2d));
+    endWayPoint =
+        new Pose2d(targetPose2d.getTranslation(), getForwardRotation(fromPose2d, targetPose2d));
+    }
+    List<Waypoint> waypoints = PathPlannerPath.waypointsFromPoses(startWayPoint, endWayPoint);
+    double velocity = 0;
+    double accelaration = 0;
+    switch (route) {
+      case 1:
+        velocity = 2.8;
+        accelaration = 3;
+        break;
+      case 2:
+        velocity = 2.7;
+        accelaration = 3;
+        break;
+      case 3:
+        velocity = 2.6;
+        accelaration = 3;
+        break;
+      case 4: // to reef
+        velocity = 0.5;
+        accelaration = 3;
+        break;
+      case 5: // to source
+        velocity = 3;
+        accelaration = 3;
+        break;
+      case 6: // barge
+        velocity = 0.5;
+        accelaration = 1.5;
+        break;
+    }
+
+    PathConstraints constraints =
+        new PathConstraints(
+            velocity, accelaration, 2 * Math.PI, 4 * Math.PI); // The constraints for this
+
+    List<EventMarker> ListEM = Arrays.asList();
+    List<RotationTarget> ListRT = Arrays.asList();
+    List<ConstraintsZone> ListCZ = Arrays.asList();
+    List<PointTowardsZone> ListPTZ = Arrays.asList();
+
+    // Create the path using the waypoints created above
+    PathPlannerPath path =
+        new PathPlannerPath(
+            waypoints,
+            ListRT,
+            ListPTZ,
+            ListCZ,
+            ListEM,
+            constraints,
+            null, // The ideal starting state, this is only relevant for pre-planned paths, so can
+            // be null for on-the-fly paths.
+            new GoalEndState(
+                0.0,
+                targetPose2d
+                    .getRotation()), // Goal end state. You can set a holonomic rotation here. If
+            // using a differential drivetrain, the rotation will have no
+            // effect.
+            false);
+
+    // Prevent the path from being flipped if the coordinates are already correct
+    path.preventFlipping = true;
+
+    return path;
+  }
+
+
   // auto reef Alignment for driver
   public PathPlannerPath GoReefTarget(boolean isLeft, int level, int route) {
 
@@ -569,7 +644,7 @@ public class RobotContainer {
 
     Pose2d fromPose2d =
         new Pose2d(drive.getPose().getX(), drive.getPose().getY(), drive.getPose().getRotation());
-    return createPath(fromPose2d, targetPose2d, route);
+    return createSidePath(fromPose2d, targetPose2d, route);
   }
 
   // auto barge Alignment for driver
@@ -586,7 +661,7 @@ public class RobotContainer {
             drive.getPose().getY(),
             Rotation2d.fromDegrees(DriverStation.getAlliance().get() == Alliance.Blue ? 0 : 180));
 
-    return createPath(drive.getPose(), targetPose2d, 9);
+    return createSidePath(drive.getPose(), targetPose2d, 9);
   }
 
   // auto climb Alignment for driver
@@ -614,7 +689,7 @@ public class RobotContainer {
 
     Pose2d targetPose2d = new Pose2d(position2D, drive.getPose().getRotation());
 
-    return createPath(drive.getPose(), targetPose2d, 10);
+    return createSidePath(drive.getPose(), targetPose2d, 10);
   }
 
   public final HashMap<String, PathPlannerPath> AUTO_PATH = new HashMap<String, PathPlannerPath>();
@@ -682,7 +757,7 @@ public class RobotContainer {
    *
    * @return the command to run in autonomous
    */
-  public Command getAutonomousCommand(int i) {
+  public Command getAutonomousCommand() {
     Command autoCommand = null;
     String autoName = autoChooser.get().getName();
     if (autoName.contains("middle")) {
@@ -730,7 +805,7 @@ public class RobotContainer {
                   Commands.waitSeconds(0.2)
                       .andThen(AutoBuilder.followPath(AUTO_PATH.get(autoName + 2)))
                       .andThen(Commands.waitSeconds(0.3)))
-              .alongWith(Commands.waitSeconds(0.5).andThen(new SetWristAndElevator(this, 1)));
+              .alongWith(Commands.waitSeconds(0.5).andThen(new SetWristAndElevator(this, 2)));
 
     } else if (path == 3) {
       autoCommand =
@@ -747,9 +822,27 @@ public class RobotContainer {
                       .andThen(AutoBuilder.followPath(AUTO_PATH.get(autoName + 4))));
 
     } else if (path == 5) {
-      autoCommand = Commands.waitSeconds(10); // path5: source to reef 3
+      autoCommand =
+      new IntakeCommand(this, false)
+          .withTimeout(3)
+          .andThen(
+              Commands.waitSeconds(0.2)
+                  .andThen(AutoBuilder.followPath(AUTO_PATH.get(autoName + 5)))
+                  .andThen(Commands.waitSeconds(0.3))
+          .alongWith(Commands.waitSeconds(0.5).andThen(new SetWristAndElevator(this, 3)))
+          .alongWith(new IntakeCommand(this, true)));      
     } else if (path == 6) {
-      autoCommand = Commands.waitSeconds(0.2); // path6: shoot go to source
+      autoCommand =
+          (Commands.waitSeconds(0.5)
+                  .andThen(new SetWristAndElevator(this, 4))
+                  .andThen(Commands.waitSeconds(0.5))
+              .alongWith(
+                  Commands.waitSeconds(0.2)
+                      .andThen(AutoBuilder.followPath(AUTO_PATH.get(autoName + 6)))))
+              .andThen( new IntakeCommand(this, false))
+              .andThen(Commands.waitSeconds(0.5))
+              .andThen(new SetWristAndElevator(this, 0)); 
+      
     }
     return autoCommand;
   }
@@ -817,7 +910,7 @@ public class RobotContainer {
       case "blue_middle":
         startPose2d =
             new Pose2d(
-                7.1, vision.APRILTAG_TARGET_POSE.get("21R5").getY(), Rotation2d.fromDegrees(0));
+                7.1, 4.186, Rotation2d.fromDegrees(0));
         break;
       case "blue_left":
         startPose2d = new Pose2d(7, 6.17, Rotation2d.fromDegrees(45));
@@ -828,7 +921,7 @@ public class RobotContainer {
       case "red_middle":
         startPose2d =
             new Pose2d(
-                10.5, vision.APRILTAG_TARGET_POSE.get("10R5").getY(), Rotation2d.fromDegrees(180));
+                10.5, 3.861, Rotation2d.fromDegrees(180));
         break;
       case "red_left":
         startPose2d = new Pose2d(10.55, 1.87, Rotation2d.fromDegrees(-135));
@@ -997,7 +1090,7 @@ public class RobotContainer {
         to = getPosition(autoName, 0);
         break;
     }
-    return createPath(from, to, number);
+    return createSidePath(from, to, number);
   }
 
   private PathPlannerPath getMiddleAutoPath(String autoName, int number) {
@@ -1030,6 +1123,6 @@ public class RobotContainer {
         to = getPosition(autoName, 4);
         break;
     }
-    return createPath(from, to, number);
+    return createMiddlePath(from, to, number);
   }
 }

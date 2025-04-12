@@ -127,7 +127,7 @@ public class Robot extends LoggedRobot {
   public void autonomousInit() {
     robotContainer.drive.isTracking = true;
 
-    autonomousCommand = robotContainer.getAutonomousCommand(1);
+    autonomousCommand = robotContainer.getAutonomousCommand();
 
     autonomousCommand.schedule();
 
