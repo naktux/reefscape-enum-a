@@ -14,6 +14,7 @@ import com.ctre.phoenix6.controls.Follower;
 import com.ctre.phoenix6.controls.MotionMagicVoltage;
 import com.ctre.phoenix6.controls.NeutralOut;
 import com.ctre.phoenix6.controls.PositionVoltage;
+import com.ctre.phoenix6.controls.VoltageOut;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.GravityTypeValue;
 import com.ctre.phoenix6.signals.InvertedValue;
@@ -31,8 +32,9 @@ public class Elevator extends SubsystemBase {
   public static final double ELEVATOR_GEAR_REDUCTION = 6.0;
   public static final double ELEVATOR_SPROCKET_PERIMETER =
       Units.inchesToMeters(5.5) * 100; // inches
-  public static final double minHeight = 0;
+  public static final double minHeight = -3;
   public static final double maxHeight = 81.5;
+  private static final double POS_SWITCH_THRESHOLD = 5;
 
   double targetHeight = SuperStructureState.SOURCE_HEIGHT;
 
@@ -61,8 +63,8 @@ public class Elevator extends SubsystemBase {
     followerTalon.setControl(new Follower(talon.getDeviceID(), false));
 
     // Configure motor
-    armTalonConfig.CurrentLimits.SupplyCurrentLimit = 60.0;
-    armTalonConfig.CurrentLimits.StatorCurrentLimit = 100;
+    armTalonConfig.CurrentLimits.SupplyCurrentLimit = 40.0;
+    armTalonConfig.CurrentLimits.StatorCurrentLimit = 80;
     armTalonConfig.CurrentLimits.SupplyCurrentLimitEnable = true;
     armTalonConfig.CurrentLimits.StatorCurrentLimitEnable = true;
     armTalonConfig.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;
@@ -106,11 +108,17 @@ public class Elevator extends SubsystemBase {
 
     Logger.processInputs("Elevator", inputs);
 
-    if (endgame) {
-      talon.setControl(pPos.withFeedForward(-16));
+    if (endgame && Math.abs(targetHeight - inputs.elevatorHeight) < POS_SWITCH_THRESHOLD) {
+
+      setVoltage(-12);
     } else {
       talon.setControl(pMmPos.withPosition(targetHeight / ELEVATOR_SPROCKET_PERIMETER));
-    }
+    }    
+    // if (endgame) {
+    //   talon.setControl(new VoltageOut(-12));
+    // } else {
+    //   talon.setControl(pMmPos.withPosition(targetHeight / ELEVATOR_SPROCKET_PERIMETER));
+    // }
 
     if (DriverStation.isDisabled()) {
       talon.setControl(new NeutralOut());
