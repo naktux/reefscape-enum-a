@@ -14,7 +14,6 @@ import com.ctre.phoenix6.controls.Follower;
 import com.ctre.phoenix6.controls.MotionMagicVoltage;
 import com.ctre.phoenix6.controls.NeutralOut;
 import com.ctre.phoenix6.controls.PositionVoltage;
-import com.ctre.phoenix6.controls.VoltageOut;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.GravityTypeValue;
 import com.ctre.phoenix6.signals.InvertedValue;
@@ -97,13 +96,6 @@ public class Elevator extends SubsystemBase {
     // ParentDevice.optimizeBusUtilizationForAll(talon);
   }
 
-  public void setVoltage(double voltage) {
-    // Set the power to the main motor
-    // talon.setControl(new VoltageOut(voltage));
-    talon.setControl(pPos.withFeedForward(voltage));
-  }
-  }
-
   // Periodic method called in every cycle (e.g., 20ms)
   @Override
   public void periodic() {
@@ -115,7 +107,7 @@ public class Elevator extends SubsystemBase {
     Logger.processInputs("Elevator", inputs);
 
     if (endgame) {
-      setVoltage(-16);
+      talon.setControl(pPos.withFeedForward(-16));
     } else {
       talon.setControl(pMmPos.withPosition(targetHeight / ELEVATOR_SPROCKET_PERIMETER));
     }
