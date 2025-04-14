@@ -230,8 +230,8 @@ public class RobotContainer {
                         .withInterruptBehavior(InterruptionBehavior.kCancelIncoming)));
 
     controller
-        .a()
-        .and(controller.povDown())
+        .leftBumper()
+        .and(controller.rightBumper())
         .onTrue(
             new SetWristAndElevator(this, 9)
                 .withInterruptBehavior(InterruptionBehavior.kCancelIncoming));
@@ -556,7 +556,7 @@ public class RobotContainer {
   public PathPlannerPath createMiddlePath(Pose2d fromPose2d, Pose2d targetPose2d, int route) {
     Pose2d startWayPoint = fromPose2d;
     Pose2d endWayPoint = targetPose2d;
-    if (route < 4) { // first 3 route are straight
+    if (route < 5) { // first 4 route are straight
       startWayPoint =
           new Pose2d(fromPose2d.getTranslation(), getForwardRotation(fromPose2d, targetPose2d));
       endWayPoint =
@@ -579,8 +579,8 @@ public class RobotContainer {
         accelaration = 3;
         break;
       case 4: // to reef
-        velocity = 0.5;
-        accelaration = 3;
+        velocity = 1;
+        accelaration = 1;
         break;
       case 5: // to source
         velocity = 3;
@@ -765,9 +765,9 @@ public class RobotContainer {
           getMiddleAutoCommand(autoName, 1)
               .andThen(getMiddleAutoCommand(autoName, 2))
               .andThen(getMiddleAutoCommand(autoName, 3))
-              .andThen(getMiddleAutoCommand(autoName, 4))
-              .andThen(getMiddleAutoCommand(autoName, 5))
-              .andThen(getMiddleAutoCommand(autoName, 6));
+              .andThen(getMiddleAutoCommand(autoName, 4));
+      // .andThen(getMiddleAutoCommand(autoName, 5))
+      // .andThen(getMiddleAutoCommand(autoName, 6));
 
     } else {
       // side auto
@@ -810,16 +810,16 @@ public class RobotContainer {
     } else if (path == 3) {
       autoCommand =
           AutoBuilder.followPath(AUTO_PATH.get(autoName + 3)) // path1: go to reef 1
-              .alongWith(new IntakeCommand(this, true));
+              .alongWith(new IntakeCommand(this, true).withTimeout(2));
 
     } else if (path == 4) {
-      autoCommand =
-          (Commands.waitSeconds(0.5)
-                  .andThen(new SetWristAndElevator(this, 4))
-                  .andThen(Commands.waitSeconds(0.5)))
-              .alongWith(
-                  Commands.waitSeconds(0.2)
-                      .andThen(AutoBuilder.followPath(AUTO_PATH.get(autoName + 4))));
+      autoCommand = (AutoBuilder.followPath(AUTO_PATH.get(autoName + 4)));
+      // (Commands.waitSeconds(0.5)
+      //         .andThen(new SetWristAndElevator(this, 4))
+      //         .andThen(Commands.waitSeconds(0.5)))
+      //     .alongWith(
+      //         Commands.waitSeconds(0.2)
+      //             .andThen(AutoBuilder.followPath(AUTO_PATH.get(autoName + 4))));
 
     } else if (path == 5) {
       autoCommand =
@@ -889,18 +889,17 @@ public class RobotContainer {
   }
 
   private Command sourceToReef(String path) {
-    // return (new IntakeCommand(this, true)
-    //         .andThen(
-    //             Commands.waitSeconds(0.1)
-    //                 .andThen(new SetWristAndElevator(this, 4))
-    //                 .andThen(Commands.waitSeconds(0.5))))
-    //
-    // .alongWith(Commands.waitSeconds(0.4).andThen(AutoBuilder.followPath(AUTO_PATH.get(path))));
-    return Commands.race(new IntakeCommand(this, true), Commands.waitSeconds(0.5))
-        .andThen(AutoBuilder.followPath(AUTO_PATH.get(path)))
-        .alongWith(
-            Commands.waitUntil(() -> intake.isCoralLoaded())
-                .andThen(new SetWristAndElevator(this, 4).andThen(Commands.waitSeconds(0.5))));
+    return (new IntakeCommand(this, true)
+            .andThen(
+                Commands.waitSeconds(0.1)
+                    .andThen(new SetWristAndElevator(this, 4))
+                    .andThen(Commands.waitSeconds(0.5))))
+        .alongWith(Commands.waitSeconds(0.4).andThen(AutoBuilder.followPath(AUTO_PATH.get(path))));
+    // return Commands.race(new IntakeCommand(this, true), Commands.waitSeconds(0.5))
+    //     .andThen(AutoBuilder.followPath(AUTO_PATH.get(path)))
+    //     .alongWith(
+    //         Commands.waitUntil(() -> intake.isCoralLoaded())
+    //             .andThen(new SetWristAndElevator(this, 4).andThen(Commands.waitSeconds(0.5))));
   }
 
   private Pose2d getInitialPose(String autoName) {
@@ -917,7 +916,7 @@ public class RobotContainer {
         startPose2d = new Pose2d(7, 1.87, Rotation2d.fromDegrees(-45));
         break;
       case "red_middle":
-        startPose2d = new Pose2d(10.5, 3.861, Rotation2d.fromDegrees(180));
+        startPose2d = new Pose2d(10.5, 3, Rotation2d.fromDegrees(180));
         break;
       case "red_left":
         startPose2d = new Pose2d(10.55, 1.87, Rotation2d.fromDegrees(-135));
@@ -937,6 +936,22 @@ public class RobotContainer {
 
     Pose2d targetPose2d = null;
     switch (position) {
+      case -1: // source
+        switch (autoName) {
+          case "blue_left":
+            targetPose2d = vision.APRILTAG_TARGET_POSE.get("13F");
+            break;
+          case "blue_right":
+            targetPose2d = vision.APRILTAG_TARGET_POSE.get("12F");
+            break;
+          case "red_left":
+            targetPose2d = vision.APRILTAG_TARGET_POSE.get("1F");
+            break;
+          case "red_right":
+            targetPose2d = vision.APRILTAG_TARGET_POSE.get("2F");
+            break;
+        }
+        break;
       case 0: // source
         switch (autoName) {
           case "blue_left":
@@ -1037,23 +1052,20 @@ public class RobotContainer {
             targetPose2d = vision.APRILTAG_TARGET_POSE.get("7R5");
             break;
           case "blue_middle":
-            targetPose2d = vision.APRILTAG_TARGET_POSE.get("20");
-            ;
+            targetPose2d = new Pose2d(8.3, 5, Rotation2d.fromDegrees(0));
             break;
           case "red_middle":
-            targetPose2d = vision.APRILTAG_TARGET_POSE.get("11");
-            ;
+            targetPose2d = new Pose2d(9.2, 3, Rotation2d.fromDegrees(180));
             break;
         }
       case 5:
         // third target
         switch (autoName) {
           case "blue_middle":
-            targetPose2d = new Pose2d(8.3, 5, Rotation2d.fromDegrees(0));
+            targetPose2d = vision.APRILTAG_TARGET_POSE.get("20");
             break;
           case "red_middle":
-            targetPose2d = new Pose2d(9.2, 3, Rotation2d.fromDegrees(180));
-            break;
+            targetPose2d = vision.APRILTAG_TARGET_POSE.get("11");
         }
         break;
     }
@@ -1079,7 +1091,7 @@ public class RobotContainer {
         break;
       case 4: // to second source
         from = getPosition(autoName, 2);
-        to = getPosition(autoName, 0);
+        to = getPosition(autoName, -1);
         break;
       case 5: // to third reff
         from = getPosition(autoName, 0);
@@ -1087,7 +1099,7 @@ public class RobotContainer {
         break;
       case 6: // to third source
         from = getPosition(autoName, 3);
-        to = getPosition(autoName, 0);
+        to = getPosition(autoName, -1);
         break;
       case 7: // to fourth reff
         from = getPosition(autoName, 0);
@@ -1120,7 +1132,7 @@ public class RobotContainer {
         break;
       case 4: // to barge
         from = getPosition(autoName, 3);
-        to = getPosition(autoName, 4);
+        to = getPosition(autoName, 2);
         break;
       case 5: // to second algea
         from = getPosition(autoName, 4);

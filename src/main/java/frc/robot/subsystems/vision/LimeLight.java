@@ -50,6 +50,8 @@ public class LimeLight extends SubsystemBase {
   public final HashMap<String, Pose2d> APRILTAG_TARGET_POSE = new HashMap<String, Pose2d>();
 
   private static final Transform2d transform_source =
+      new Transform2d(0.25, 0, Rotation2d.fromDegrees(180));
+  private static final Transform2d transform_source_front =
       new Transform2d(0.35, 0, Rotation2d.fromDegrees(180));
   private static final Transform2d transform_algae =
       new Transform2d(0.55, 0, Rotation2d.fromDegrees(0));
@@ -83,6 +85,15 @@ public class LimeLight extends SubsystemBase {
     APRILTAG_TARGET_POSE.put(
         "13", TAG_LAYOUT.getTagPose(13).get().toPose2d().transformBy(transform_source));
 
+    APRILTAG_TARGET_POSE.put(
+        "1F", TAG_LAYOUT.getTagPose(1).get().toPose2d().transformBy(transform_source_front));
+    APRILTAG_TARGET_POSE.put(
+        "2F", TAG_LAYOUT.getTagPose(2).get().toPose2d().transformBy(transform_source_front));
+    APRILTAG_TARGET_POSE.put(
+        "12F", TAG_LAYOUT.getTagPose(12).get().toPose2d().transformBy(transform_source_front));
+    APRILTAG_TARGET_POSE.put(
+        "13F", TAG_LAYOUT.getTagPose(13).get().toPose2d().transformBy(transform_source_front));
+
     // algae level 2 3
     APRILTAG_TARGET_POSE.put(
         "6", TAG_LAYOUT.getTagPose(6).get().toPose2d().transformBy(transform_algae));
@@ -94,6 +105,9 @@ public class LimeLight extends SubsystemBase {
         "9", TAG_LAYOUT.getTagPose(9).get().toPose2d().transformBy(transform_algae));
     APRILTAG_TARGET_POSE.put(
         "10", TAG_LAYOUT.getTagPose(10).get().toPose2d().transformBy(transform_algae));
+    APRILTAG_TARGET_POSE.put(
+        "10F", TAG_LAYOUT.getTagPose(10).get().toPose2d().transformBy(transform_algae_front));
+
     APRILTAG_TARGET_POSE.put(
         "11", TAG_LAYOUT.getTagPose(11).get().toPose2d().transformBy(transform_algae));
 
@@ -107,6 +121,8 @@ public class LimeLight extends SubsystemBase {
         "20", TAG_LAYOUT.getTagPose(20).get().toPose2d().transformBy(transform_algae));
     APRILTAG_TARGET_POSE.put(
         "21", TAG_LAYOUT.getTagPose(21).get().toPose2d().transformBy(transform_algae));
+    APRILTAG_TARGET_POSE.put(
+        "21F", TAG_LAYOUT.getTagPose(21).get().toPose2d().transformBy(transform_algae_front));
     APRILTAG_TARGET_POSE.put(
         "22", TAG_LAYOUT.getTagPose(22).get().toPose2d().transformBy(transform_algae));
 

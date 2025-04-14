@@ -238,7 +238,8 @@ public class SetWristAndElevator extends Command {
       valid = true;
     } else if (robot.currentState.name.startsWith("Processor")
         && (robot.targetState.name.startsWith("Source")
-            || robot.targetState.name.startsWith("Algae"))) {
+            || robot.targetState.name.startsWith("Algae")
+            || robot.targetState.name.startsWith("Barge"))) {
       // processor to source/algae
       valid = true;
     }

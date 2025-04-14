@@ -63,7 +63,7 @@ public class Elevator extends SubsystemBase {
 
     // Configure motor
     armTalonConfig.CurrentLimits.SupplyCurrentLimit = 60.0;
-    armTalonConfig.CurrentLimits.StatorCurrentLimit = 120;
+    armTalonConfig.CurrentLimits.StatorCurrentLimit = 100;
     armTalonConfig.CurrentLimits.SupplyCurrentLimitEnable = true;
     armTalonConfig.CurrentLimits.StatorCurrentLimitEnable = true;
     armTalonConfig.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;
@@ -99,7 +99,9 @@ public class Elevator extends SubsystemBase {
 
   public void setVoltage(double voltage) {
     // Set the power to the main motor
-    talon.setControl(new VoltageOut(voltage));
+    // talon.setControl(new VoltageOut(voltage));
+    talon.setControl(pPos.withFeedForward(voltage));
+  }
   }
 
   // Periodic method called in every cycle (e.g., 20ms)
@@ -113,7 +115,7 @@ public class Elevator extends SubsystemBase {
     Logger.processInputs("Elevator", inputs);
 
     if (endgame) {
-      setVoltage(-12);
+      setVoltage(-16);
     } else {
       talon.setControl(pMmPos.withPosition(targetHeight / ELEVATOR_SPROCKET_PERIMETER));
     }

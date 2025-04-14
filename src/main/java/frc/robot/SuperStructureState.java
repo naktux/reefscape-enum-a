@@ -15,11 +15,11 @@ public class SuperStructureState {
   public static final double L1_HEIGHT = 0;
   public static final double L2_HEIGHT = 14;
   public static final double L3_HEIGHT = 33.5;
-  public static final double L4_HEIGHT = 68.5;
+  public static final double L4_HEIGHT = 69.75; // 68.5
 
   public static final double L1_ANGLE = 48.5;
-  public static final double L2_ANGLE = 72;
-  public static final double L3_ANGLE = 71;
+  public static final double L2_ANGLE = 65; // 72
+  public static final double L3_ANGLE = 64; // 71
   public static final double L4_ANGLE = 86;
 
   public static final double PROCESSOR_HEIGHT = 5;
@@ -34,7 +34,7 @@ public class SuperStructureState {
 
   // angle to pass the safty zone
   public static SuperStructureState STATE_SAFTY = new SuperStructureState("Safety", 180, 80);
-  public static SuperStructureState STATE_ENDGAME = new SuperStructureState("EndGame", 13, 70);
+  public static SuperStructureState STATE_ENDGAME = new SuperStructureState("EndGame", 12, 70);
   public static SuperStructureState STATE_SOURCE =
       new SuperStructureState("Source", SOURCE_HEIGHT, SOURCE_ANGLE);
 
