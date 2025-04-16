@@ -75,7 +75,7 @@ public class Intake extends SubsystemBase {
         volts = -5;
         break;
       case IntakeCommand.Eject_Algae:
-        volts = 10;
+        volts = 11;
         break;
     }
     if (volts == 0) {

@@ -113,18 +113,18 @@ public class Elevator extends SubsystemBase {
 
     Logger.processInputs("Elevator", inputs);
 
-    if (endgame){//} && Math.abs(targetHeight - inputs.elevatorHeight) < POS_SWITCH_THRESHOLD) {
+    if (endgame) { // } && Math.abs(targetHeight - inputs.elevatorHeight) < POS_SWITCH_THRESHOLD) {
 
       // setVoltage(-12);
-      if(armTalonConfig.MotionMagic.MotionMagicCruiseVelocity!=10){
-        armTalonConfig.MotionMagic.MotionMagicCruiseVelocity = 10; 
-        tryUntilOk(5, () -> talon.getConfigurator().apply(armTalonConfig, 0.25));  
+      if (armTalonConfig.MotionMagic.MotionMagicCruiseVelocity != 10) {
+        armTalonConfig.MotionMagic.MotionMagicCruiseVelocity = 10;
+        tryUntilOk(5, () -> talon.getConfigurator().apply(armTalonConfig, 0.25));
       }
       talon.setControl(pMmPos.withPosition(targetHeight / ELEVATOR_SPROCKET_PERIMETER));
     } else {
-      if(armTalonConfig.MotionMagic.MotionMagicCruiseVelocity!=150){
-        armTalonConfig.MotionMagic.MotionMagicCruiseVelocity = 150; 
-        tryUntilOk(5, () -> talon.getConfigurator().apply(armTalonConfig, 0.25));  
+      if (armTalonConfig.MotionMagic.MotionMagicCruiseVelocity != 150) {
+        armTalonConfig.MotionMagic.MotionMagicCruiseVelocity = 150;
+        tryUntilOk(5, () -> talon.getConfigurator().apply(armTalonConfig, 0.25));
       }
       talon.setControl(pMmPos.withPosition(targetHeight / ELEVATOR_SPROCKET_PERIMETER));
     }

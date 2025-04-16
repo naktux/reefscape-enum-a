@@ -244,8 +244,8 @@ public class RobotContainer {
                 () -> {
                   elevator.endgame = true;
                   currentState = SuperStructureState.STATE_SOURCE;
-                  elevator.setElevatorHeight(0);
-                  //wrist.setWristAngle(SuperStructureState.STATE_SOURCE.angle);
+                  elevator.setElevatorHeight(-2);
+                  // wrist.setWristAngle(SuperStructureState.STATE_SOURCE.angle);
                 }))
         .whileFalse(
             new InstantCommand(
@@ -499,13 +499,15 @@ public class RobotContainer {
         accelaration = 3;
         break;
       case 2:
+        velocity = 5.7;
+        accelaration = 6;
       case 4:
         velocity = 5.5;
         accelaration = 6;
         break;
       case 6:
       case 8: // to source
-        velocity = 5.2;
+        velocity = 4.8;
         accelaration = 6;
         break;
       case 9: // barge
