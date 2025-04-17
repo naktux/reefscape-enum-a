@@ -483,7 +483,7 @@ public class RobotContainer {
     double accelaration = 0;
     switch (route) {
       case 1:
-        velocity = 2.8;
+        velocity = 2.6;
         accelaration = 3;
         break;
       case 3:
@@ -499,7 +499,7 @@ public class RobotContainer {
         accelaration = 3;
         break;
       case 2:
-        velocity = 5.7;
+        velocity = 6;
         accelaration = 6;
       case 4:
         velocity = 5.5;
@@ -576,21 +576,21 @@ public class RobotContainer {
         velocity = 2.7;
         accelaration = 3;
         break;
-      case 3:
+      case 3: // take first algae
         velocity = 2.6;
         accelaration = 3;
         break;
-      case 4: // to reef
-        velocity = 1;
-        accelaration = 1;
+      case 4: // to barge
+        velocity = 1.2;
+        accelaration = 2;
         break;
-      case 5: // to source
+      case 5: // to 2 algae
         velocity = 3;
         accelaration = 3;
         break;
       case 6: // barge
-        velocity = 0.5;
-        accelaration = 1.5;
+        velocity = 1.2;
+        accelaration = 2;
         break;
     }
 
@@ -796,8 +796,10 @@ public class RobotContainer {
         drive.setPose(getInitialPose(autoName));
       }
       autoCommand =
-          AutoBuilder.followPath(AUTO_PATH.get(autoName + 1)) // path1: go to reef 1
-              .alongWith((Commands.waitSeconds(0.2)).andThen(new SetWristAndElevator(this, 4)));
+          (Commands.waitSeconds(1)
+                  .andThen(
+                      AutoBuilder.followPath(AUTO_PATH.get(autoName + 1)))) // path1: go to reef 1
+              .alongWith((Commands.waitSeconds(1.2)).andThen(new SetWristAndElevator(this, 4)));
 
     } else if (path == 2) { // path2 shoot, go to source
       autoCommand =
@@ -815,18 +817,18 @@ public class RobotContainer {
               .alongWith(new IntakeCommand(this, true).withTimeout(2));
 
     } else if (path == 4) {
-      autoCommand = (AutoBuilder.followPath(AUTO_PATH.get(autoName + 4)));
-      // (Commands.waitSeconds(0.5)
-      //         .andThen(new SetWristAndElevator(this, 4))
-      //         .andThen(Commands.waitSeconds(0.5)))
-      //     .alongWith(
-      //         Commands.waitSeconds(0.2)
-      //             .andThen(AutoBuilder.followPath(AUTO_PATH.get(autoName + 4))));
+      autoCommand = // (AutoBuilder.followPath(AUTO_PATH.get(autoName + 4)));
+          (Commands.waitSeconds(0.5)
+                  .andThen(new SetWristAndElevator(this, 4))
+                  .andThen(Commands.waitSeconds(0.5)))
+              .alongWith(
+                  Commands.waitSeconds(0.2)
+                      .andThen(AutoBuilder.followPath(AUTO_PATH.get(autoName + 4))));
 
     } else if (path == 5) {
       autoCommand =
           new IntakeCommand(this, false)
-              .withTimeout(3)
+              .withTimeout(2)
               .andThen(
                   Commands.waitSeconds(0.2)
                       .andThen(AutoBuilder.followPath(AUTO_PATH.get(autoName + 5)))
@@ -909,7 +911,7 @@ public class RobotContainer {
 
     switch (autoName) {
       case "blue_middle":
-        startPose2d = new Pose2d(7.1, 4.186, Rotation2d.fromDegrees(0));
+        startPose2d = new Pose2d(7.1, 4.0, Rotation2d.fromDegrees(0));
         break;
       case "blue_left":
         startPose2d = new Pose2d(7, 6.17, Rotation2d.fromDegrees(45));
@@ -918,7 +920,7 @@ public class RobotContainer {
         startPose2d = new Pose2d(7, 1.87, Rotation2d.fromDegrees(-45));
         break;
       case "red_middle":
-        startPose2d = new Pose2d(10.5, 3, Rotation2d.fromDegrees(180));
+        startPose2d = new Pose2d(10.5, 4, Rotation2d.fromDegrees(180));
         break;
       case "red_left":
         startPose2d = new Pose2d(10.55, 1.87, Rotation2d.fromDegrees(-135));
@@ -1060,6 +1062,7 @@ public class RobotContainer {
             targetPose2d = new Pose2d(9.2, 3, Rotation2d.fromDegrees(180));
             break;
         }
+        break;
       case 5:
         // third target
         switch (autoName) {
@@ -1134,7 +1137,7 @@ public class RobotContainer {
         break;
       case 4: // to barge
         from = getPosition(autoName, 3);
-        to = getPosition(autoName, 2);
+        to = getPosition(autoName, 4);
         break;
       case 5: // to second algea
         from = getPosition(autoName, 4);
