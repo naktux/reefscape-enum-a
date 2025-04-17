@@ -1060,7 +1060,7 @@ public class RobotContainer {
             targetPose2d = new Pose2d(8.1, 4.65, Rotation2d.fromDegrees(0));
             break;
           case "red_middle":
-            targetPose2d = new Pose2d(9.4, 3.35, Rotation2d.fromDegrees(180));
+            targetPose2d = new Pose2d(9.45, 3.35, Rotation2d.fromDegrees(180));
             break;
         }
         break;
@@ -1068,10 +1068,10 @@ public class RobotContainer {
         // third target
         switch (autoName) {
           case "blue_middle":
-            targetPose2d = new Pose2d(6.8, 4.65, Rotation2d.fromDegrees(0));
+            targetPose2d = new Pose2d(6.5, 4.65, Rotation2d.fromDegrees(0));
             break;
           case "red_middle":
-            targetPose2d = new Pose2d(10.7, 3.35, Rotation2d.fromDegrees(180));
+            targetPose2d = new Pose2d(11, 3.35, Rotation2d.fromDegrees(180));
             break;
         }
         break;
