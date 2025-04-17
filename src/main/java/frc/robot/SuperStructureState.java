@@ -10,7 +10,7 @@ package frc.robot;
 public class SuperStructureState {
 
   public static final double SOURCE_HEIGHT = 0.15;
-  public static final double SOURCE_ANGLE = 51;
+  public static final double SOURCE_ANGLE = 50; // 51
 
   public static final double L1_HEIGHT = 0;
   public static final double L2_HEIGHT = 14;

@@ -55,7 +55,7 @@ public class IntakeCommand extends Command {
           intakeStatus = Eject_Coral_L1;
         } else if (robot.currentState == SuperStructureState.STATE_L3) {
           intakeStatus = Eject_Coral_L3;
-        }else{
+        } else {
           intakeStatus = Eject_Coral;
         }
       }

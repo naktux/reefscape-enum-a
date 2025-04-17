@@ -704,14 +704,14 @@ public class RobotContainer {
     AUTO_PATH.put("blue_middle3", getMiddleAutoPath("blue_middle", 3));
     AUTO_PATH.put("blue_middle4", getMiddleAutoPath("blue_middle", 4));
     AUTO_PATH.put("blue_middle5", getMiddleAutoPath("blue_middle", 5));
-    AUTO_PATH.put("blue_middle6", getMiddleAutoPath("blue_middle", 6));
+    // AUTO_PATH.put("blue_middle6", getMiddleAutoPath("blue_middle", 6));
     // red_middle
     AUTO_PATH.put("red_middle1", getMiddleAutoPath("red_middle", 1));
     AUTO_PATH.put("red_middle2", getMiddleAutoPath("red_middle", 2));
     AUTO_PATH.put("red_middle3", getMiddleAutoPath("red_middle", 3));
     AUTO_PATH.put("red_middle4", getMiddleAutoPath("red_middle", 4));
     AUTO_PATH.put("red_middle5", getMiddleAutoPath("red_middle", 5));
-    AUTO_PATH.put("red_middle6", getMiddleAutoPath("red_middle", 6));
+    // AUTO_PATH.put("red_middle6", getMiddleAutoPath("red_middle", 6));
 
     // blue_left
     AUTO_PATH.put("blue_left1", getSideAutoPath("blue_left", 1));
@@ -767,8 +767,8 @@ public class RobotContainer {
           getMiddleAutoCommand(autoName, 1)
               .andThen(getMiddleAutoCommand(autoName, 2))
               .andThen(getMiddleAutoCommand(autoName, 3))
-              .andThen(getMiddleAutoCommand(autoName, 4));
-      // .andThen(getMiddleAutoCommand(autoName, 5))
+              .andThen(getMiddleAutoCommand(autoName, 4))
+              .andThen(getMiddleAutoCommand(autoName, 5));
       // .andThen(getMiddleAutoCommand(autoName, 6));
 
     } else {
@@ -829,24 +829,25 @@ public class RobotContainer {
       autoCommand =
           new IntakeCommand(this, false)
               .withTimeout(2)
-              .andThen(
-                  Commands.waitSeconds(0.2)
-                      .andThen(AutoBuilder.followPath(AUTO_PATH.get(autoName + 5)))
-                      .andThen(Commands.waitSeconds(0.3))
-                      .alongWith(
-                          Commands.waitSeconds(0.5).andThen(new SetWristAndElevator(this, 3)))
-                      .alongWith(new IntakeCommand(this, true)));
-    } else if (path == 6) {
-      autoCommand =
-          (Commands.waitSeconds(0.5)
-                  .andThen(new SetWristAndElevator(this, 4))
-                  .andThen(Commands.waitSeconds(0.5))
-                  .alongWith(
-                      Commands.waitSeconds(0.2)
-                          .andThen(AutoBuilder.followPath(AUTO_PATH.get(autoName + 6)))))
-              .andThen(new IntakeCommand(this, false))
-              .andThen(Commands.waitSeconds(0.5))
-              .andThen(new SetWristAndElevator(this, 0));
+              .alongWith(
+                  Commands.waitSeconds(1.2)
+                      .andThen(
+                          AutoBuilder.followPath(AUTO_PATH.get(autoName + 5))
+                              .alongWith(
+                                  Commands.waitSeconds(0.5)
+                                      .andThen(new SetWristAndElevator(this, 0)))));
+
+      // } else if (path == 6) {
+      //   autoCommand =
+      //       (Commands.waitSeconds(0.5)
+      //               .andThen(new SetWristAndElevator(this, 4))
+      //               .andThen(Commands.waitSeconds(0.5))
+      //               .alongWith(
+      //                   Commands.waitSeconds(0.2)
+      //                       .andThen(AutoBuilder.followPath(AUTO_PATH.get(autoName + 6)))))
+      //           .andThen(new IntakeCommand(this, false))
+      //           .andThen(Commands.waitSeconds(0.5))
+      //           .andThen(new SetWristAndElevator(this, 0));
     }
     return autoCommand;
   }
@@ -1056,10 +1057,10 @@ public class RobotContainer {
             targetPose2d = vision.APRILTAG_TARGET_POSE.get("7R5");
             break;
           case "blue_middle":
-            targetPose2d = new Pose2d(8.3, 5, Rotation2d.fromDegrees(0));
+            targetPose2d = new Pose2d(8.1, 4.65, Rotation2d.fromDegrees(0));
             break;
           case "red_middle":
-            targetPose2d = new Pose2d(9.2, 3, Rotation2d.fromDegrees(180));
+            targetPose2d = new Pose2d(9.4, 3.35, Rotation2d.fromDegrees(180));
             break;
         }
         break;
@@ -1067,10 +1068,11 @@ public class RobotContainer {
         // third target
         switch (autoName) {
           case "blue_middle":
-            targetPose2d = vision.APRILTAG_TARGET_POSE.get("20");
+            targetPose2d = new Pose2d(6.8, 4.65, Rotation2d.fromDegrees(0));
             break;
           case "red_middle":
-            targetPose2d = vision.APRILTAG_TARGET_POSE.get("11");
+            targetPose2d = new Pose2d(10.7, 3.35, Rotation2d.fromDegrees(180));
+            break;
         }
         break;
     }
@@ -1143,10 +1145,10 @@ public class RobotContainer {
         from = getPosition(autoName, 4);
         to = getPosition(autoName, 5);
         break;
-      case 6: // to second barge
-        from = getPosition(autoName, 5);
-        to = getPosition(autoName, 4);
-        break;
+        // case 6: // to second barge
+        //   from = getPosition(autoName, 5);
+        //   to = getPosition(autoName, 4);
+        //   break;
     }
     return createMiddlePath(from, to, number);
   }
