@@ -68,6 +68,9 @@ public class Intake extends SubsystemBase {
       case IntakeCommand.Eject_Coral:
         volts = 8;
         break;
+      case IntakeCommand.Eject_Coral_L3:
+        volts = 7;
+        break;
       case IntakeCommand.Eject_Coral_L1:
         volts = 5.2;
         break;

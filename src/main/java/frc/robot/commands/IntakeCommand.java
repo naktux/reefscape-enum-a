@@ -18,6 +18,7 @@ public class IntakeCommand extends Command {
   public static final int Intake_Coral = 1;
   public static final int Eject_Coral = 2;
   public static final int Eject_Coral_L1 = 5;
+  public static final int Eject_Coral_L3 = 6;
   public static final int Intake_Algae = 3;
   public static final int Eject_Algae = 4;
   public int intakeStatus = Intake_Stopped;
@@ -52,7 +53,9 @@ public class IntakeCommand extends Command {
       } else {
         if (robot.currentState == SuperStructureState.STATE_L1) {
           intakeStatus = Eject_Coral_L1;
-        } else {
+        } else if (robot.currentState == SuperStructureState.STATE_L3) {
+          intakeStatus = Eject_Coral_L3;
+        }else{
           intakeStatus = Eject_Coral;
         }
       }
