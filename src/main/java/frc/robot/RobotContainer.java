@@ -581,7 +581,7 @@ public class RobotContainer {
         accelaration = 3;
         break;
       case 4: // to barge
-        velocity = 1.2;
+        velocity = 1;
         accelaration = 2;
         break;
       case 5: // to 2 algae
