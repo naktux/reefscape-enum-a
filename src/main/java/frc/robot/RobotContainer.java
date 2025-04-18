@@ -558,7 +558,7 @@ public class RobotContainer {
   public PathPlannerPath createMiddlePath(Pose2d fromPose2d, Pose2d targetPose2d, int route) {
     Pose2d startWayPoint = fromPose2d;
     Pose2d endWayPoint = targetPose2d;
-    if (route < 5) { // first 4 route are straight
+    if (route != 4) { // first 4 route are straight
       startWayPoint =
           new Pose2d(fromPose2d.getTranslation(), getForwardRotation(fromPose2d, targetPose2d));
       endWayPoint =
@@ -581,7 +581,7 @@ public class RobotContainer {
         accelaration = 3;
         break;
       case 4: // to barge
-        velocity = 1;
+        velocity = 1.2;
         accelaration = 2;
         break;
       case 5: // to 2 algae
@@ -818,12 +818,10 @@ public class RobotContainer {
 
     } else if (path == 4) {
       autoCommand = // (AutoBuilder.followPath(AUTO_PATH.get(autoName + 4)));
-          (Commands.waitSeconds(0.5)
-                  .andThen(new SetWristAndElevator(this, 4))
-                  .andThen(Commands.waitSeconds(0.2)))
-              .alongWith(
-                  Commands.waitSeconds(0.2)
-                      .andThen(AutoBuilder.followPath(AUTO_PATH.get(autoName + 4))));
+          (Commands.waitSeconds(0.1)
+                      .andThen(AutoBuilder.followPath(AUTO_PATH.get(autoName + 4))))
+        .alongWith((Commands.waitSeconds(0.6)
+                      .andThen(new SetWristAndElevator(this, 4))));
 
     } else if (path == 5) {
       autoCommand =
@@ -1057,10 +1055,10 @@ public class RobotContainer {
             targetPose2d = vision.APRILTAG_TARGET_POSE.get("7R5");
             break;
           case "blue_middle":
-            targetPose2d = new Pose2d(8.18, 4.65, Rotation2d.fromDegrees(0));
+            targetPose2d = new Pose2d(8.1, 4.65, Rotation2d.fromDegrees(0));//8.18 kaitlyn
             break;
           case "red_middle":
-            targetPose2d = new Pose2d(9.37, 3.35, Rotation2d.fromDegrees(180));
+            targetPose2d = new Pose2d(9.45, 3.35, Rotation2d.fromDegrees(180));//9.37 kaitlyn
             break;
         }
         break;

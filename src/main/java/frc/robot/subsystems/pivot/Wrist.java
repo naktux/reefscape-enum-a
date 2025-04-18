@@ -148,8 +148,8 @@ public class Wrist extends SubsystemBase {
     targetDegrees = MathUtil.clamp(setPointAngle, minAngle, maxAngle);
   }
 
-  public BooleanSupplier isDone() {
-    boolean flag = Math.abs(targetDegrees - pivotInputs.currentAngle) < 2;
+  public BooleanSupplier isDone(double degree) {
+    boolean flag = Math.abs(targetDegrees - pivotInputs.currentAngle) < degree;
     return () -> flag;
   }
 }

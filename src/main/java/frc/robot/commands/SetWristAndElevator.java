@@ -97,7 +97,7 @@ public class SetWristAndElevator extends Command {
         if (robot.elevator.isDone(10).getAsBoolean()) {
           robot.currentState = robot.targetState;
           robot.wrist.setWristAngle(robot.targetState.angle);
-          if (robot.wrist.isDone().getAsBoolean()) {
+          if (robot.wrist.isDone(2).getAsBoolean()) {
             isFinished = true;
           }
         }
@@ -116,7 +116,7 @@ public class SetWristAndElevator extends Command {
           // reset wrist angle
           robot.currentState = robot.targetState;
           robot.wrist.setWristAngle(robot.targetState.angle);
-          if (robot.wrist.isDone().getAsBoolean()) {
+          if (robot.wrist.isDone(2).getAsBoolean()) {
             isFinished = true;
           }
         }
@@ -126,7 +126,7 @@ public class SetWristAndElevator extends Command {
         robot.elevator.setElevatorHeight(robot.targetState.height);
         robot.currentState = robot.targetState;
         robot.wrist.setWristAngle(robot.targetState.angle);
-        if (robot.wrist.isDone().getAsBoolean()) {
+        if (robot.wrist.isDone(2).getAsBoolean()) {
           isFinished = true;
         }
       }
@@ -148,7 +148,7 @@ public class SetWristAndElevator extends Command {
       if (robot.elevator.isDone(10).getAsBoolean()) {
         robot.currentState = robot.targetState;
         robot.wrist.setWristAngle(robot.targetState.angle);
-        if (robot.wrist.isDone().getAsBoolean()) {
+        if (robot.wrist.isDone(2).getAsBoolean()) {
           isFinished = true;
         }
       }
@@ -170,7 +170,7 @@ public class SetWristAndElevator extends Command {
       if (robot.elevator.isDone(10).getAsBoolean()) {
         robot.currentState = robot.targetState;
         robot.wrist.setWristAngle(robot.targetState.angle);
-        if (robot.wrist.isDone().getAsBoolean()) {
+        if (robot.wrist.isDone(20).getAsBoolean()) {//20 degree before wrist finish
           isFinished = true;
         }
       }
