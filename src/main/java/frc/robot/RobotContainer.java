@@ -581,12 +581,12 @@ public class RobotContainer {
         accelaration = 3;
         break;
       case 4: // to barge
-        velocity = 1.2;
+        velocity = 1.4;
         accelaration = 2;
         break;
       case 5: // to 2 algae
-        velocity = 3;
-        accelaration = 3;
+        velocity = 2.2; // 2.5
+        accelaration = 1.6; // 2
         break;
       case 6: // barge
         velocity = 1.2;
@@ -779,9 +779,9 @@ public class RobotContainer {
               .andThen(getSideAutoCommand(autoName, 3))
               .andThen(getSideAutoCommand(autoName, 4))
               .andThen(getSideAutoCommand(autoName, 5))
-              .andThen(getSideAutoCommand(autoName, 6))
-              .andThen(getSideAutoCommand(autoName, 7))
-              .andThen(getSideAutoCommand(autoName, 8));
+              .andThen(getSideAutoCommand(autoName, 6));
+      // .andThen(getSideAutoCommand(autoName, 7))
+      // .andThen(getSideAutoCommand(autoName, 8));
     }
     return autoCommand;
   }
@@ -818,10 +818,8 @@ public class RobotContainer {
 
     } else if (path == 4) {
       autoCommand = // (AutoBuilder.followPath(AUTO_PATH.get(autoName + 4)));
-          (Commands.waitSeconds(0.1)
-                      .andThen(AutoBuilder.followPath(AUTO_PATH.get(autoName + 4))))
-        .alongWith((Commands.waitSeconds(0.6)
-                      .andThen(new SetWristAndElevator(this, 4))));
+          (Commands.waitSeconds(0.1).andThen(AutoBuilder.followPath(AUTO_PATH.get(autoName + 4))))
+              .alongWith((Commands.waitSeconds(0.6).andThen(new SetWristAndElevator(this, 4))));
 
     } else if (path == 5) {
       autoCommand =
@@ -1055,10 +1053,10 @@ public class RobotContainer {
             targetPose2d = vision.APRILTAG_TARGET_POSE.get("7R5");
             break;
           case "blue_middle":
-            targetPose2d = new Pose2d(8.1, 4.65, Rotation2d.fromDegrees(0));//8.18 kaitlyn
+            targetPose2d = new Pose2d(8.4, 4.65, Rotation2d.fromDegrees(0)); // 8.18 kaitlyn
             break;
           case "red_middle":
-            targetPose2d = new Pose2d(9.45, 3.35, Rotation2d.fromDegrees(180));//9.37 kaitlyn
+            targetPose2d = new Pose2d(9.15, 3.35, Rotation2d.fromDegrees(180)); // 9.37 kaitlyn
             break;
         }
         break;

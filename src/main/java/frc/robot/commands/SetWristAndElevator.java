@@ -170,7 +170,7 @@ public class SetWristAndElevator extends Command {
       if (robot.elevator.isDone(10).getAsBoolean()) {
         robot.currentState = robot.targetState;
         robot.wrist.setWristAngle(robot.targetState.angle);
-        if (robot.wrist.isDone(20).getAsBoolean()) {//20 degree before wrist finish
+        if (robot.wrist.isDone(20).getAsBoolean()) { // 20 degree before wrist finish
           isFinished = true;
         }
       }
