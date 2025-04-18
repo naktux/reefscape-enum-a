@@ -820,7 +820,7 @@ public class RobotContainer {
       autoCommand = // (AutoBuilder.followPath(AUTO_PATH.get(autoName + 4)));
           (Commands.waitSeconds(0.5)
                   .andThen(new SetWristAndElevator(this, 4))
-                  .andThen(Commands.waitSeconds(0.5)))
+                  .andThen(Commands.waitSeconds(0.2)))
               .alongWith(
                   Commands.waitSeconds(0.2)
                       .andThen(AutoBuilder.followPath(AUTO_PATH.get(autoName + 4))));
@@ -830,7 +830,7 @@ public class RobotContainer {
           new IntakeCommand(this, false)
               .withTimeout(2)
               .alongWith(
-                  Commands.waitSeconds(1.2)
+                  Commands.waitSeconds(1)
                       .andThen(
                           AutoBuilder.followPath(AUTO_PATH.get(autoName + 5))
                               .alongWith(
@@ -1057,10 +1057,10 @@ public class RobotContainer {
             targetPose2d = vision.APRILTAG_TARGET_POSE.get("7R5");
             break;
           case "blue_middle":
-            targetPose2d = new Pose2d(8.1, 4.65, Rotation2d.fromDegrees(0));
+            targetPose2d = new Pose2d(8.18, 4.65, Rotation2d.fromDegrees(0));
             break;
           case "red_middle":
-            targetPose2d = new Pose2d(9.45, 3.35, Rotation2d.fromDegrees(180));
+            targetPose2d = new Pose2d(9.37, 3.35, Rotation2d.fromDegrees(180));
             break;
         }
         break;
